@@ -607,7 +607,7 @@ random forest), the quantum reservoir on Vidarbha weather (best on {k['cs1_qrc_w
 and the QCNN against plain logistic regression.</li>
 <li><b>Where it tied</b>: small optimisation and chemistry problems that it solves correctly but that classical methods solve instantly; and the quantum reservoir
 against an LSTM, with {k['cs1_w_ratio']:.0f}× fewer trained weights, which is a genuine efficiency result.</li>
-<li><b>Where it won</b>: against classical models of the same small design (echo-state network, tiny CNN), and, most clearly, on <b>quantum data</b>: a simulated network
+<li><b>Where it won</b>: against classical models of the same small design: the quantum reservoir beat an echo-state network, and the quantum CNN beat a 26-weight CNN on {k['cs3_beats_cnn26']} of {k['cs3_n_tasks']} crop-image tasks (bean spot vs rust {k['cs3_spot_rust'][0]:.1f} % vs {k['cs3_spot_rust'][1]:.1f} %, p = {k['cs3_spot_rust'][2]:.2f}), because it always trains while tiny CNNs often get stuck. And, most clearly, on <b>quantum data</b>: a simulated network
 of entangled gravimeters, {pc(k['cs2_16_64'][0])} vs {pc(k['cs2_16_64'][1])}, in all {k['cs2_n_settings']} settings tested. That machine does not exist yet.</li></ul>
 <p>This pattern is exactly what the theory of Chapter 6 predicts. It is also the message of the talk's title: beyond the hype, quantum machine learning is a
 real research field with a clear map of where to look, and agricultural and climate researchers can help draw that map.</p>'''

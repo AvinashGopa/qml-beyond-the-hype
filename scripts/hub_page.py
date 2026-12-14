@@ -33,7 +33,8 @@ PAGES = [
      "केस अध्ययन: प्रचार की कसौटी",
      "Quantum reservoir computing against ten models for Vidarbha evapotranspiration and ENSO; where quantum ML does win "
      "(an entangled quantum-sensor network, simulated) and a published satellite-image claim that did not reproduce; and a "
-     "quantum convolutional network against classical CNNs on crop images."),
+     "quantum convolutional network (QCNN) on crop and bean-disease images, which partly wins: it beats an equally small CNN on 5 of 6 tasks "
+     "because it always trains, but loses to logistic regression and an ordinary CNN."),
 ]
 
 PLAN = [

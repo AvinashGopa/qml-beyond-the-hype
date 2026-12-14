@@ -95,11 +95,13 @@ The data in Case studies 1, 2B and 3 is real and public; the data in Case study 
 <td><span class="verdict nr">not reproduced</span><br>83.2 % instead of 92 %; the classical twin trained alike wins all 3 repeats.</td></tr>
 <tr><td><a href="#cs3">3 · Quantum CNN on crops</a></td><td>Does the 8-qubit QCNN of Hur, Kim &amp; Park (2022) beat a classical CNN on crop images?</td>
 <td>Real: EuroSAT tiles and iBean bean-leaf photos, six yes/no tasks</td><td>8-qubit QCNN, 51 weights</td><td>Logistic regression on the same 8 numbers; ordinary CNN on the full image</td>
-<td><span class="verdict tie">ties a tiny CNN, loses to baselines</span><br>Beats a 26-weight CNN on 5 of 6; level with a 44-weight CNN; logistic regression beats it on all 6.</td></tr>
+<td><span class="verdict win">partly wins</span><br>Beats an equally small 26-weight CNN on 5 of 6 tasks, significantly on both bean-disease tasks (spot vs rust 66.9 vs 53.6 %, p = 0.010), because it always trains. <span class="verdict lose">loses</span><br>Level with a 44-weight CNN; logistic regression on the same 8 numbers beats it on all 6.</td></tr>
 </tbody></table>
 <div class="box interp"><div class="box-title">One sentence that ties them together</div>
-Quantum machine learning won only where the data was born quantum (Case study 2A), and only while the quantum state survived; on classical data
-(weather tables, satellite images, leaf photos) no quantum advantage survived fair, tuned classical baselines.</div>
+Quantum machine learning won clearly where the data was born quantum (Case study 2A), and only while the quantum state survived. On classical data
+it won partly, against classical models of the same small size: the QCNN beat a 26-weight CNN on 5 of 6 crop tasks (Case study 3), and the quantum
+reservoir beat its classical twin on 19 of 21 (Case study 1). But no quantum advantage survived fair, tuned classical baselines
+(weather tables, satellite images, leaf photos).</div>
 </section>
 <section class="part s3" id="cs1"><div class="part-head"><span class="tag">Case study 1 · real data</span><h1>Can a quantum reservoir computer forecast crop-water demand and El Niño?</h1></div>
 <p class="small">Hindi: <span class="hi" lang="hi">फसल-जल माँग और एल नीनो का क्वांटम पूर्वानुमान</span> · slides: <a href="assets/s3_CS1_Quantum_Reservoir_slides.pdf" target="_blank" rel="noopener">CS1 deck (PDF)</a> · notebook: <a href="#nb-cs1">below</a></p>

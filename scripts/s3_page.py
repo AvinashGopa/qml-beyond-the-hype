@@ -195,11 +195,13 @@ The data in Case studies 1, 2B and 3 is real and public; the data in Case study 
 <td><span class="verdict nr">not reproduced</span><br>[[c2.q50]] % instead of 92 %; the classical twin trained alike wins all 3 repeats.</td></tr>
 <tr><td><a href="#cs3">3 · Quantum CNN on crops</a></td><td>Does the 8-qubit QCNN of Hur, Kim &amp; Park (2022) beat a classical CNN on crop images?</td>
 <td>Real: EuroSAT tiles and iBean bean-leaf photos, six yes/no tasks</td><td>8-qubit QCNN, 51 weights</td><td>Logistic regression on the same 8 numbers; ordinary CNN on the full image</td>
-<td><span class="verdict tie">ties a tiny CNN, loses to baselines</span><br>Beats a 26-weight CNN on [[c3.b26]] of 6; level with a 44-weight CNN; logistic regression beats it on all [[c3.lr]].</td></tr>
+<td><span class="verdict win">partly wins</span><br>Beats an equally small 26-weight CNN on [[c3.b26]] of 6 tasks, significantly on both bean-disease tasks (spot vs rust [[c3.rq]] vs [[c3.rc]] %, p = [[c3.rp]]), because it always trains. <span class="verdict lose">loses</span><br>Level with a 44-weight CNN; logistic regression on the same 8 numbers beats it on all [[c3.lr]].</td></tr>
 </tbody></table>
 <div class="box interp"><div class="box-title">One sentence that ties them together</div>
-Quantum machine learning won only where the data was born quantum (Case study 2A), and only while the quantum state survived; on classical data
-(weather tables, satellite images, leaf photos) no quantum advantage survived fair, tuned classical baselines.</div>
+Quantum machine learning won clearly where the data was born quantum (Case study 2A), and only while the quantum state survived. On classical data
+it won partly, against classical models of the same small size: the QCNN beat a 26-weight CNN on [[c3.b26]] of 6 crop tasks (Case study 3), and the quantum
+reservoir beat its classical twin on [[c1.esn_w]] of 21 (Case study 1). But no quantum advantage survived fair, tuned classical baselines
+(weather tables, satellite images, leaf photos).</div>
 </section>''')
 
 
