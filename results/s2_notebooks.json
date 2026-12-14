@@ -1,0 +1,38 @@
+{
+ "HA_QAOA_Crop_Allocation": {
+  "STUDENT": {
+   "code_cells": 14,
+   "scrubbed": 0,
+   "kB": 27
+  },
+  "INSTRUCTOR": {
+   "code_cells": 14,
+   "scrubbed": 0,
+   "kB": 141
+  }
+ },
+ "HB_VQC_Crop_Classifier": {
+  "STUDENT": {
+   "code_cells": 11,
+   "scrubbed": 0,
+   "kB": 22
+  },
+  "INSTRUCTOR": {
+   "code_cells": 11,
+   "scrubbed": 0,
+   "kB": 159
+  }
+ },
+ "HC_VQE_Fertiliser_Chemistry": {
+  "STUDENT": {
+   "code_cells": 10,
+   "scrubbed": 0,
+   "kB": 22
+  },
+  "INSTRUCTOR": {
+   "code_cells": 10,
+   "scrubbed": 0,
+   "kB": 93
+  }
+ }
+}

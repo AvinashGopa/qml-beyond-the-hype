@@ -1,0 +1,146 @@
+[
+ {
+  "q": "In Hands-on A, why does the crop plan for 2 plots and 3 crops need exactly 6 qubits?",
+  "options": [
+   "One qubit per yes/no decision \"crop c on plot p\": 2 × 3 = 6",
+   "One qubit per crop and per plot: 3 + 2 + 1 for the water rule",
+   "Qiskit needs at least 6 qubits to run QAOA",
+   "2<sup>6</sup> = 64 is the number of profit values in the table"
+  ],
+  "answer": 0,
+  "explain": "Each variable x<sub>i</sub> = 1 means \"crop c on plot p\". Six binary decisions give 2<sup>6</sup> = 64 possible plans and need six qubits.",
+  "level": "concept"
+ },
+ {
+  "q": "With penalties A = B = 10 instead of 100, the lowest QUBO energy belongs to \"Soybean+Cotton+Tur | Cotton+Tur\". What went wrong?",
+  "options": [
+   "The optimiser got stuck in a local minimum",
+   "The penalty was smaller than the extra profit from breaking the rule, so breaking it became \"cheaper\"",
+   "Qiskit reversed the bit string",
+   "The water budget was set too high"
+  ],
+  "answer": 1,
+  "explain": "A penalty must cost more than the largest gain from breaking the rule. With A = B = 10 the impossible plan has energy -156, lower than any legal plan.",
+  "level": "concept"
+ },
+ {
+  "q": "To turn a QUBO into an Ising Hamiltonian, each 0/1 variable x is replaced using a qubit's Z value z = ±1. Which substitution is used?",
+  "options": [
+   "x = z",
+   "x = (1 + z)/2",
+   "x = (1 − z)/2",
+   "x = z²"
+  ],
+  "answer": 2,
+  "explain": "Measuring |0⟩ gives z = +1 and |1⟩ gives z = −1, so x = (1 − z)/2 maps z = +1 to x = 0 and z = −1 to x = 1.",
+  "level": "concept"
+ },
+ {
+  "q": "One QAOA layer applies a cost layer and then a mixer layer. What does the mixer e<sup>−iβΣX</sup> do?",
+  "options": [
+   "Measures every qubit",
+   "Marks good plans with a phase that depends on their energy",
+   "Removes the infeasible plans from the superposition",
+   "Moves amplitude between plans, so that phase differences become probability differences"
+  ],
+  "answer": 3,
+  "explain": "The cost layer only adds phases; the RX mixer lets amplitude flow between bit strings so the phases interfere (व्यतिकरण) and change the probabilities.",
+  "level": "concept"
+ },
+ {
+  "q": "At depth p = 1, QAOA gave P(plan obeys both rules) = 0.35; at p = 3 it gave 0.78. What does random guessing give?",
+  "options": [
+   "1/64 ≈ 0.016",
+   "6/64 ≈ 0.094",
+   "0.50",
+   "0.77"
+  ],
+  "answer": 1,
+  "explain": "Only 6 of the 64 plans obey both rules, so a random plan is legal with probability 6/64. QAOA raises this to 0.78 at p = 3, but brute force on a laptop is still instant for 64 plans.",
+  "level": "practical"
+ },
+ {
+  "q": "Qiskit prints the measured bit string 100010. Which plan x = S1 C1 T1 S2 C2 T2 is it?",
+  "options": [
+   "100010 (Soybean | Cotton)",
+   "001010 (Tur | Cotton)",
+   "It cannot be decoded without the circuit",
+   "010001 (Cotton | Tur)"
+  ],
+  "answer": 3,
+  "explain": "Qiskit writes qubit 0 on the right, so the string must be reversed (b[::-1]): 100010 becomes 010001, Cotton on Plot-1 and Tur on Plot-2.",
+  "level": "practical"
+ },
+ {
+  "q": "In Hands-on B, why is the MinMaxScaler fitted on the training rows only?",
+  "options": [
+   "Because PennyLane cannot read the test rows",
+   "To make the angles larger than π",
+   "Because the test set has no labels",
+   "To prevent data leakage (डेटा रिसाव): test information must not shape the model"
+  ],
+  "answer": 3,
+  "explain": "Fitting the scaler on all data lets the test set influence training, a common mistake in published ML studies.",
+  "level": "practical"
+ },
+ {
+  "q": "With angle encoding, a feature x becomes R<sub>Y</sub>(x) on a qubit that starts in |0⟩. What is ⟨Z⟩?",
+  "options": [
+   "cos x",
+   "sin x",
+   "cos²(x/2)",
+   "x/π"
+  ],
+  "answer": 0,
+  "explain": "R<sub>Y</sub>(x)|0⟩ = cos(x/2)|0⟩ + sin(x/2)|1⟩, so ⟨Z⟩ = cos²(x/2) − sin²(x/2) = cos x. The notebook prints both and they match.",
+  "level": "concept"
+ },
+ {
+  "q": "Over 5 random splits, the VQC scored 0.883 and the VQC without entanglement 0.878. What is the honest reading?",
+  "options": [
+   "Entanglement is what makes the VQC work",
+   "The VQC beats random forest",
+   "The difference is far smaller than the split-to-split spread, so entanglement made no clear difference here",
+   "The experiment is invalid because the numbers differ"
+  ],
+  "answer": 2,
+  "explain": "The SDs are 0.018 and 0.038; Bowles, Ahmed &amp; Schuld (2024) saw the same pattern. Random forest (0.938) beat both.",
+  "level": "concept"
+ },
+ {
+  "q": "In Hands-on B, the trained VQC was evaluated with 10, 100 and 1000 shots per prediction. Why does accuracy fall with fewer shots?",
+  "options": [
+   "Each prediction is an estimate of ⟨Z⟩ from a sample; with few shots fields near the boundary flip at random",
+   "The circuit changes when there are fewer shots",
+   "Fewer shots means fewer training epochs",
+   "Shots only matter for the quantum kernel"
+  ],
+  "answer": 0,
+  "explain": "Accuracy was 0.823 with 10 shots and 0.898 with 1000 (exact 0.900): the standard error of an estimate shrinks as 1/√shots.",
+  "level": "concept"
+ },
+ {
+  "q": "VQE minimises E(θ) = ⟨ψ(θ)|Ĥ|ψ(θ)⟩. Why can a correct VQE energy never be below the exact ground-state energy E<sub>0</sub>?",
+  "options": [
+   "Because Hartree–Fock is always exact",
+   "Because the optimiser stops early",
+   "Because energies are always positive",
+   "Because of the variational principle: any trial state gives E(θ) ≥ E<sub>0</sub>"
+  ],
+  "answer": 3,
+  "explain": "The variational principle (परिवर्तनशील सिद्धांत) makes every trial energy an upper bound; a VQE energy below the exact value signals a bug, such as a Hamiltonian for another bond length.",
+  "level": "concept"
+ },
+ {
+  "q": "For H₂, the correlation energy grows from about -19 mHa at 0.7 Å to -233 mHa at 2.5 Å. Why does this matter for fertiliser chemistry?",
+  "options": [
+   "It shows a quantum computer already beats classical chemistry codes",
+   "It proves FeMoco can be simulated on today's machines",
+   "Mean-field (Hartree–Fock) fails exactly where bonds stretch and break, which is what a catalyst does",
+   "Correlation energy is the energy released by the fertiliser"
+  ],
+  "answer": 2,
+  "explain": "Catalysis is about stretching and breaking bonds; that is where electrons move together and mean field misses most. FeMoco still needs fault-tolerant machines (Reiher et al. 2017: about 111 logical qubits).",
+  "level": "concept"
+ }
+]

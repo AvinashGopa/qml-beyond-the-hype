@@ -1,0 +1,146 @@
+[
+ {
+  "q": "A qubit is in the state √0.7 |0⟩ + √0.3 |1⟩. What is the probability of reading 1?",
+  "options": [
+   "0.3",
+   "√0.3 ≈ 0.548",
+   "0.7",
+   "0.5, because a qubit is both 0 and 1"
+  ],
+  "answer": 0,
+  "explain": "Probabilities are the <b>squares</b> of the amplitudes: |√0.3|² = 0.3. The amplitudes themselves are not probabilities.",
+  "level": "concept"
+ },
+ {
+  "q": "The gate R<sub>Y</sub>(θ) is applied to |0⟩. For which angle is P(1) = 0.5?",
+  "options": [
+   "θ = 45°",
+   "θ = 180°",
+   "θ = 90°",
+   "θ = 30°"
+  ],
+  "answer": 2,
+  "explain": "P(1) = sin²(θ/2). For θ = 90°, sin²(45°) = 0.5; θ = 180° gives P(1) = 1 (the south pole, |1⟩).",
+  "level": "concept"
+ },
+ {
+  "q": "The speaker estimated P(1) = 0.3 with 100 shots, 40 times. The observed SD was 0.046. What SD do you expect with 400 shots?",
+  "options": [
+   "about 0.0115 (a quarter)",
+   "about 0.023 (half)",
+   "about 0.046 (unchanged)",
+   "0, because 400 shots are exact"
+  ],
+  "answer": 1,
+  "explain": "SE = √(p(1−p)/n) falls as 1/√n: four times the shots halve the error.",
+  "level": "practical"
+ },
+ {
+  "q": "You apply H twice to |0⟩ and measure 1000 times. What do you get?",
+  "options": [
+   "about 500 zeros and 500 ones",
+   "about 250 of each of four outcomes",
+   "only ones",
+   "only zeros (Notebook 1: 1000 of 1000)"
+  ],
+  "answer": 3,
+  "explain": "H·H = I: the two routes to |1⟩ carry +½ and −½ and cancel (interference), so every shot reads 0.",
+  "level": "concept"
+ },
+ {
+  "q": "Which statement about quantum computers is correct?",
+  "options": [
+   "They try all answers in parallel and output the best one",
+   "A qubit stores infinitely many bits that can all be read out",
+   "They are faster than classical computers at every task",
+   "A measurement returns one random outcome; an algorithm helps only if interference makes wrong answers cancel"
+  ],
+  "answer": 3,
+  "explain": "Measuring a superposition gives one random answer. Speed-ups need interference designed for the problem, which is why only some problems gain.",
+  "level": "concept"
+ },
+ {
+  "q": "H on the first qubit of |00⟩, then CNOT (control first, target second). Which outcomes appear in 1000 shots?",
+  "options": [
+   "00, 01, 10 and 11 equally often",
+   "only 00 and 11 (Notebook 1: 502 and 498)",
+   "only 01 and 10",
+   "only 00"
+  ],
+  "answer": 1,
+  "explain": "The circuit makes the Bell state (|00⟩ + |11⟩)/√2: each qubit alone is a fair coin, but the two always agree. That is entanglement.",
+  "level": "concept"
+ },
+ {
+  "q": "How much memory does an exact state vector of 40 qubits need (16 bytes per amplitude)?",
+  "options": [
+   "about 640 bytes",
+   "about 17 GB",
+   "about 18 TB",
+   "about 18 PB"
+  ],
+  "answer": 2,
+  "explain": "16 × 2⁴⁰ ≈ 1.76 × 10¹³ bytes ≈ 18 TB. Every extra qubit doubles it; 50 qubits need about 18 PB.",
+  "level": "practical"
+ },
+ {
+  "q": "A two-qubit gate has 96 % fidelity. Roughly how much signal is left after 50 such gates, if errors are independent?",
+  "options": [
+   "96 %",
+   "about 50 %",
+   "about 13 %",
+   "about 0.04 %"
+  ],
+  "answer": 2,
+  "explain": "0.96⁵⁰ ≈ 0.13. Deep circuits drown in noise on today's NISQ hardware; each extra '9' of fidelity matters.",
+  "level": "practical"
+ },
+ {
+  "q": "You have 1024 features. How many qubits does <b>amplitude</b> encoding need, and what is the catch?",
+  "options": [
+   "10 qubits, but preparing the state generally needs about 1024 gates",
+   "1024 qubits; no catch",
+   "2 qubits, because qubits store infinite information",
+   "512 qubits; one per pair of features"
+  ],
+  "answer": 0,
+  "explain": "2¹⁰ = 1024 amplitudes fit in 10 qubits, but loading them is expensive: the data-loading bottleneck can cancel any speed-up.",
+  "level": "concept"
+ },
+ {
+  "q": "The parameter-shift rule computes ∂f/∂θ for a rotation gate as …",
+  "options": [
+   "[f(θ + 10⁻⁶) − f(θ − 10⁻⁶)] / (2·10⁻⁶), an approximation",
+   "by back-propagation inside the quantum chip",
+   "[f(θ + π/2) − f(θ − π/2)] / 2, exact and needing only two circuit runs",
+   "f(θ) · cos θ"
+  ],
+  "answer": 2,
+  "explain": "Shifting by ±π/2 gives the exact derivative (Notebook 2: it matched finite differences to 5e-11), so it works on hardware.",
+  "level": "concept"
+ },
+ {
+  "q": "In Notebook 2 (rice vs jute, 5 splits) the random forest scored 0.938 ± 0.018. What did the NumPy VQC score?",
+  "options": [
+   "0.855 ± 0.063, below the forest",
+   "0.99, far above the forest",
+   "exactly 0.938, a tie on every split",
+   "it could not be trained at all"
+  ],
+  "answer": 0,
+  "explain": "The classical models lead, as in Hands-on B (RF 0.938, VQC 0.883). Removing the CNOTs gave 0.882 ± 0.041: entanglement did not help here.",
+  "level": "practical"
+ },
+ {
+  "q": "What is a barren plateau?",
+  "options": [
+   "A region of farmland with poor soil used as a test set",
+   "The point where a quantum computer runs out of memory",
+   "A hardware fault in superconducting qubits",
+   "A loss landscape so flat that gradients vanish; in random circuits the gradient variance shrinks exponentially with qubits"
+  ],
+  "answer": 3,
+  "explain": "Our NumPy run: the gradient variance shrank about 2.14× per extra qubit (speaker: 2.1×), so large random circuits cannot be trained with affordable shots.",
+  "level": "concept"
+ }
+]

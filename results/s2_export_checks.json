@@ -1,0 +1,16 @@
+{
+ "A_bruteforce_top10_match": true,
+ "A_n_feasible": true,
+ "A_p1_P_opt": true,
+ "A_p1_P_feasible": true,
+ "A_p2_P_opt": true,
+ "A_p2_P_feasible": true,
+ "A_p3_P_opt": true,
+ "A_p3_P_feasible": true,
+ "A_p4_P_opt": true,
+ "A_p4_P_feasible": true,
+ "A_landscape_min_match": true,
+ "A_first_value_binds_beta": true,
+ "C_max_vqe_error": true,
+ "C_corr_at_2p5": true
+}

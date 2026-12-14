@@ -1,0 +1,122 @@
+[
+ {
+  "q": "In Case study 1 (Vidarbha ET<sub>0</sub> and Niño-3.4), on how many of the 21 forecasting tasks was the quantum reservoir computer the most accurate model?",
+  "options": [
+   "0",
+   "7",
+   "11",
+   "17"
+  ],
+  "answer": 0,
+  "level": "concept",
+  "explain": "None. SVR and random forest won 17 of 21 tasks; the quantum reservoir finished 8th of 11 on mean rank."
+ },
+ {
+  "q": "The variational quantum regressor (VQR) was nominally best on two Akola tasks. What does the Diebold–Mariano test say about those two wins?",
+  "options": [
+   "Both are significant at p &lt; 0.01",
+   "They are not significant (p = 0.52 and 0.80)",
+   "Only the 7-day win is significant",
+   "The test was not run"
+  ],
+  "answer": 1,
+  "level": "practical",
+  "explain": "The margins over random forest were only 0.8–1.2 % and well inside the noise."
+ },
+ {
+  "q": "Where did the quantum reservoir genuinely do well in Case study 1?",
+  "options": [
+   "It beat random forest on every site",
+   "It won all Niño-3.4 tasks",
+   "It beat its classical twin, the echo state network, on 19 of 21 tasks, and tied an LSTM with about 52 times fewer trained weights",
+   "It needed no data at all"
+  ],
+  "answer": 2,
+  "level": "concept",
+  "explain": "A like-for-like win (quantum vs classical reservoir) and a cost result (few weights, no gradient descent), not an accuracy record."
+ },
+ {
+  "q": "Why did 48 % of random quantum-reservoir settings fail in Case study 1?",
+  "options": [
+   "They never forgot their starting state (no fading memory), so forecasts drifted",
+   "They ran out of qubits",
+   "They needed too many shots",
+   "Their ridge read-out could not be fitted"
+  ],
+  "answer": 0,
+  "level": "concept",
+  "explain": "A reservoir must forget where it started (echo-state property). Strongly disordered quantum reservoirs did not; only 3 % of classical ESN settings failed."
+ },
+ {
+  "q": "In Case study 2A, why can an entangled network of M sensor qubits need about M times fewer shots than M independent sensors?",
+  "options": [
+   "Entangled qubits are more stable",
+   "Classical ML cannot use more than one feature",
+   "The quantum side gets more shots",
+   "The M phases add up inside the quantum state before measurement, so there is only one shot noise instead of M"
+  ],
+  "answer": 3,
+  "level": "concept",
+  "explain": "Standard quantum limit vs Heisenberg limit: the measured savings were 3.5×, 6.1× and 11.5× for 4, 8 and 16 qubits."
+ },
+ {
+  "q": "What is the honest limit of the Case study 2A result?",
+  "options": [
+   "It used real gravimeters in Vidarbha",
+   "Classical ML won most settings",
+   "It is a simulation: no entangled gravimeter network exists yet, and at 16 qubits each qubit must keep above about 92 % coherence",
+   "It only worked with 1 shot"
+  ],
+  "answer": 2,
+  "level": "practical",
+  "explain": "Quantum beat the best of seven tuned classical models in 33 of 33 simulated settings, but an entangled state decoheres M times faster."
+ },
+ {
+  "q": "In the EuroSAT replica (Case study 2B), what happened to the published 92 % accuracy of the hybrid quantum CNN?",
+  "options": [
+   "It was not reproduced: 83.2 %, while the same classical CNN trained with Adam reached 87.3 %",
+   "It was reproduced exactly",
+   "It rose to 97 %",
+   "The code could not be run"
+  ],
+  "answer": 0,
+  "level": "concept",
+  "explain": "The classical baseline in the paper was trained with slow plain SGD; trained like the quantum model it won. An ordinary modern CNN reached 97.1 %."
+ },
+ {
+  "q": "Case study 3: the quantum CNN beat the 26-weight classical CNN on 5 of 6 crop tasks. What is the main reason?",
+  "options": [
+   "Quantum superposition sees the whole image",
+   "Tiny ReLU CNNs often got stuck guessing one class; the QCNN always trained",
+   "The QCNN had far more parameters",
+   "The QCNN used real quantum hardware"
+  ],
+  "answer": 1,
+  "level": "concept",
+  "explain": "Its advantage is reliability of training, not extra power: a tiny CNN that does train is as good or better on the satellite tasks."
+ },
+ {
+  "q": "Which baseline beat the quantum CNN on all six crop tasks of Case study 3?",
+  "options": [
+   "Nothing beat it",
+   "A 44-weight CNN",
+   "A 26-weight CNN",
+   "Logistic regression with 9 weights on the same 8 PCA numbers"
+  ],
+  "answer": 3,
+  "level": "practical",
+  "explain": "Logistic regression was higher on all 6 tasks (significantly on 5); an ordinary CNN on the full image reached 78–99 %."
+ },
+ {
+  "q": "Which item is NOT on the speaker's checklist for reading a quantum ML paper?",
+  "options": [
+   "Compare with tuned classical baselines on the same features",
+   "Report the shot budget and whether results are simulation or hardware",
+   "Report only the best seed to keep the paper short",
+   "Release code and data"
+  ],
+  "answer": 2,
+  "level": "practical",
+  "explain": "The checklist asks for several seeds or splits with mean ± SD, statistical tests, ablations, honest cost and released code and data."
+ }
+]

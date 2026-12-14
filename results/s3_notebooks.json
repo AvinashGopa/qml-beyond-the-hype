@@ -1,0 +1,34 @@
+{
+ "CS1_Quantum_Reservoir_Vidarbha": {
+  "instructor_bytes": 235188,
+  "student_bytes": 29844,
+  "code_cells": 8,
+  "cells_with_output": 4,
+  "errors": 0,
+  "executed_here": true
+ },
+ "CS2_PartA_Quantum_Sensor_Network": {
+  "instructor_bytes": 194112,
+  "student_bytes": 22250,
+  "code_cells": 8,
+  "cells_with_output": 6,
+  "errors": 0,
+  "executed_here": false
+ },
+ "CS2_PartB_EuroSAT_Replica": {
+  "instructor_bytes": 261680,
+  "student_bytes": 13077,
+  "code_cells": 5,
+  "cells_with_output": 4,
+  "errors": 0,
+  "executed_here": false
+ },
+ "CS3_QCNN_vs_CNN_Crop_Images": {
+  "instructor_bytes": 1255529,
+  "student_bytes": 62249,
+  "code_cells": 16,
+  "cells_with_output": 16,
+  "errors": 0,
+  "executed_here": false
+ }
+}

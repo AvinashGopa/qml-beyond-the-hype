@@ -1,0 +1,329 @@
+{
+ "cs1": {
+  "n_models": 11,
+  "n_tasks": 21,
+  "cd": 3.29,
+  "friedman_chi2": 126.4,
+  "friedman_p_exp": -22,
+  "rank": {
+   "RF": 2.9,
+   "SVR": 3.38,
+   "GBM": 4.09,
+   "MLP": 4.29,
+   "VQR": 5.14,
+   "Ridge-AR": 5.24,
+   "LSTM": 5.91,
+   "QRC": 6.24,
+   "ESN": 8.29,
+   "Persistence": 9.9,
+   "Climatology": 10.62
+  },
+  "qrc_place": 8,
+  "vqr_place": 5,
+  "wins": {
+   "RF": 4,
+   "SVR": 13,
+   "GBM": 1,
+   "MLP": 1,
+   "VQR": 2,
+   "Ridge-AR": 0,
+   "LSTM": 0,
+   "QRC": 0,
+   "ESN": 0,
+   "Persistence": 0,
+   "Climatology": 0
+  },
+  "qrc_task_wins": 0,
+  "qrc_gap_min": 0.8,
+  "qrc_gap_max": 11.8,
+  "qrc_gap_med": 5.2,
+  "qrc_gap_h1_min": 0.8,
+  "qrc_gap_h1_max": 3.1,
+  "vqr_wins": [
+   {
+    "task": "Akola_h3",
+    "site": "Akola",
+    "lead": 3,
+    "runner_up": "RF",
+    "gain": 1.23,
+    "dm_p": 0.52
+   },
+   {
+    "task": "Akola_h7",
+    "site": "Akola",
+    "lead": 7,
+    "runner_up": "RF",
+    "gain": 0.84,
+    "dm_p": 0.8
+   }
+  ],
+  "holm": {
+   "Persistence": {
+    "w": 21,
+    "l": 0,
+    "p_raw": 9.5367431640625e-07,
+    "p_holm": 9.5367431640625e-06
+   },
+   "Climatology": {
+    "w": 21,
+    "l": 0,
+    "p_raw": 9.5367431640625e-07,
+    "p_holm": 9.5367431640625e-06
+   },
+   "ESN": {
+    "w": 19,
+    "l": 2,
+    "p_raw": 9.5367431640625e-06,
+    "p_holm": 7.62939453125e-05
+   },
+   "GBM": {
+    "w": 2,
+    "l": 19,
+    "p_raw": 0.00019741058349609375,
+    "p_holm": 0.0013818740844726562
+   },
+   "RF": {
+    "w": 4,
+    "l": 17,
+    "p_raw": 0.0010023117065429688,
+    "p_holm": 0.0060138702392578125
+   },
+   "MLP": {
+    "w": 4,
+    "l": 17,
+    "p_raw": 0.0024824142456054688,
+    "p_holm": 0.012412071228027344
+   },
+   "SVR": {
+    "w": 5,
+    "l": 16,
+    "p_raw": 0.010125160217285156,
+    "p_holm": 0.040500640869140625
+   },
+   "Ridge-AR": {
+    "w": 6,
+    "l": 15,
+    "p_raw": 0.014165878295898438,
+    "p_holm": 0.04249763488769531
+   },
+   "LSTM": {
+    "w": 10,
+    "l": 11,
+    "p_raw": 0.5854024887084961,
+    "p_holm": 1.0
+   },
+   "VQR": {
+    "w": 8,
+    "l": 13,
+    "p_raw": 0.8116779327392578,
+    "p_holm": 1.0
+   }
+  },
+  "w_qrc_min": 124,
+  "w_qrc_max": 760,
+  "w_qrc": 256,
+  "w_lstm": 13283,
+  "w_esn": 404,
+  "w_vqr": 128,
+  "lstm_ratio": 52,
+  "esp_qrc_pct": 48,
+  "esp_esn_pct": 3,
+  "esp_qrc_n": 129,
+  "esp_qrc_tot": 269,
+  "esp_esn_n": 5,
+  "esp_esn_tot": 145,
+  "sv_rf_wins": 17,
+  "n_test_days": 2192
+ },
+ "cs2": {
+  "n_settings": 33,
+  "n_q_wins": 33,
+  "n_sig": 31,
+  "q16_64": 87.4,
+  "c16_64": 67.5,
+  "gain_max": 19.9,
+  "shots": {
+   "4": {
+    "q": 255,
+    "c": 885,
+    "ratio": 3.5
+   },
+   "8": {
+    "q": 90,
+    "c": 550,
+    "ratio": 6.1
+   },
+   "16": {
+    "q": 23,
+    "c": 270,
+    "ratio": 11.5
+   }
+  },
+  "eta_cross": {
+   "8": 0.868,
+   "16": 0.921
+  },
+  "tilt_q": 84.7,
+  "tilt_hand": 69.2,
+  "tilt_c": 73.5,
+  "learned_c": [
+   -1.0,
+   0.979,
+   0.694,
+   0.027,
+   0.024,
+   1.0,
+   1.0,
+   1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -0.145,
+   0.15,
+   -0.691,
+   -0.946,
+   1.0
+  ],
+  "b_sgd": 83.1,
+  "b_sgd_sd": 0.4,
+  "b_sgd_params": 42338,
+  "b_q25": 82.5,
+  "b_q25_sd": 3.7,
+  "b_q25_params": 42194,
+  "b_q50": 83.2,
+  "b_q50_sd": 2.0,
+  "b_q50_params": 42194,
+  "b_twin": 46.5,
+  "b_twin_sd": 31.8,
+  "b_twin_params": 42338,
+  "b_adam50": 87.3,
+  "b_adam50_sd": 1.1,
+  "b_adam50_params": 42338,
+  "b_strong": 97.1,
+  "b_strong_sd": 0.3,
+  "b_strong_params": 391466,
+  "b_std": 84.8,
+  "b_std_sd": 0.9,
+  "b_std_params": 171754,
+  "b_adam25": 82.8,
+  "b_adam25_sd": 3.2,
+  "b_adam25_params": 42338,
+  "b_pair_min": 1.2,
+  "b_pair_max": 6.3,
+  "b_pair_pmax": 0.025628195072967142,
+  "b_pair_wins": 3
+ },
+ "cs3": {
+  "tasks": [
+   "EuroSAT: AnnualCrop vs Forest",
+   "EuroSAT: AnnualCrop vs Pasture",
+   "EuroSAT: Pasture vs HerbaceousVegetation",
+   "EuroSAT: AnnualCrop vs PermanentCrop",
+   "iBean: healthy vs diseased",
+   "iBean: angular leaf spot vs bean rust"
+  ],
+  "summary": {
+   "EuroSAT: AnnualCrop vs Forest": {
+    "QCNN-SU4": 93.6,
+    "CNN-26 paper": 83.1,
+    "CNN-44 paper": 97.2,
+    "CNN-44 fixed": 97.2,
+    "LogReg": 97.8,
+    "SmallCNN": 99.4,
+    "majority": 50.5
+   },
+   "EuroSAT: AnnualCrop vs Pasture": {
+    "QCNN-SU4": 84.1,
+    "CNN-26 paper": 77.8,
+    "CNN-44 paper": 83.2,
+    "CNN-44 fixed": 83.5,
+    "LogReg": 89.7,
+    "SmallCNN": 97.2,
+    "majority": 59.5
+   },
+   "EuroSAT: Pasture vs HerbaceousVegetation": {
+    "QCNN-SU4": 72.4,
+    "CNN-26 paper": 69.6,
+    "CNN-44 paper": 73.0,
+    "CNN-44 fixed": 75.0,
+    "LogReg": 92.7,
+    "SmallCNN": 97.6,
+    "majority": 59.5
+   },
+   "EuroSAT: AnnualCrop vs PermanentCrop": {
+    "QCNN-SU4": 52.9,
+    "CNN-26 paper": 55.2,
+    "CNN-44 paper": 55.2,
+    "CNN-44 fixed": 55.9,
+    "LogReg": 54.5,
+    "SmallCNN": 97.0,
+    "majority": 54.3
+   },
+   "iBean: healthy vs diseased": {
+    "QCNN-SU4": 70.0,
+    "CNN-26 paper": 67.1,
+    "CNN-44 paper": 71.5,
+    "CNN-44 fixed": 72.0,
+    "LogReg": 82.0,
+    "SmallCNN": 89.2,
+    "majority": 67.2
+   },
+   "iBean: angular leaf spot vs bean rust": {
+    "QCNN-SU4": 66.9,
+    "CNN-26 paper": 53.6,
+    "CNN-44 paper": 60.1,
+    "CNN-44 fixed": 59.7,
+    "LogReg": 74.4,
+    "SmallCNN": 77.9,
+    "majority": 50.0
+   }
+  },
+  "beats26": 5,
+  "lr_beats": 6,
+  "lr_sig": 5,
+  "small_min": 77.9,
+  "small_max": 99.4,
+  "rust_q": 66.9,
+  "rust_c": 53.6,
+  "rust_p": 0.01,
+  "rust_w": 9,
+  "healthy_p": 0.02,
+  "repro_mnist": 99.4,
+  "repro_fashion": 93.0,
+  "repro_lr_mnist": 99.9,
+  "repro_lr_fashion": 97.2,
+  "repro_cnn26_mnist": 89.2,
+  "repro_cnn26_mnist_sd": 18.8,
+  "long_pasture": 82.7,
+  "long_healthy": 76.2,
+  "long_rust_q": 68.1,
+  "long_rust_c": 67.2,
+  "smallcnn_params": 23826,
+  "stuck": {
+   "CNN-26": {
+    "EuroSAT: AnnualCrop vs Forest": 3,
+    "EuroSAT: AnnualCrop vs Pasture": 1,
+    "EuroSAT: Pasture vs HerbaceousVegetation": 1,
+    "EuroSAT: AnnualCrop vs PermanentCrop": 6,
+    "iBean: healthy vs diseased": 10,
+    "iBean: angular leaf spot vs bean rust": 6
+   },
+   "CNN-44": {
+    "EuroSAT: AnnualCrop vs Forest": 0,
+    "EuroSAT: AnnualCrop vs Pasture": 1,
+    "EuroSAT: Pasture vs HerbaceousVegetation": 1,
+    "EuroSAT: AnnualCrop vs PermanentCrop": 7,
+    "iBean: healthy vs diseased": 5,
+    "iBean: angular leaf spot vs bean rust": 2
+   },
+   "QCNN-51": {
+    "EuroSAT: AnnualCrop vs Forest": 0,
+    "EuroSAT: AnnualCrop vs Pasture": 0,
+    "EuroSAT: Pasture vs HerbaceousVegetation": 0,
+    "EuroSAT: AnnualCrop vs PermanentCrop": 10,
+    "iBean: healthy vs diseased": 3,
+    "iBean: angular leaf spot vs bean rust": 1
+   }
+  }
+ }
+}
