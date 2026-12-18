@@ -1,4 +1,4 @@
-"""Case studies page (s3): Colab copies of the speaker's four case-study notebooks.
+"""Case studies page (s3): Colab copies of the speaker's five case-study notebooks (CS1, CS2 A and B, CS3, CS4).
 
     python scripts/s3_notebooks.py            (add --no-exec to reuse the saved CS1 outputs)
 
@@ -55,6 +55,14 @@ NBS = [
               "written by the notebook itself (%%writefile cells), so nothing has to be uploaded.",
          note="The first cell installs PennyLane and pyarrow on Colab. The saved outputs took about 100 minutes on a 10-core laptop; "
               "on a free Colab CPU set `N_SEEDS = 3` (about 40 minutes).", execute=False),
+    dict(key="cs4", file="CS4_QCNN_vs_CNN_Potato_Disease", src=Q / "CS4_QCNN_Potato_Disease/notebook/CS4_QCNN_vs_CNN_Potato_Disease.ipynb",
+         title="Case study 4 · Quantum CNN vs classical CNN on potato leaf disease photos",
+         data="Potato Leaf Disease Dataset in Uncontrolled Environment (Shabrina et al. 2024, Data in Brief 52:109955; Mendeley Data "
+              "doi:10.17632/ptz377bwb8.1, CC BY 4.0): 3 076 field photos, 7 classes, downloaded by the notebook from the public Mendeley "
+              "API with a hash check (about 730 MB, no login). The four helper modules are written by the notebook itself (%%writefile cells).",
+         note="The first cell installs PennyLane on Colab. The quantum and small-model part took 9 minutes on a 10-core laptop; on a free "
+              "Colab CPU set `N_SEEDS = 3`. The reference networks (an ordinary CNN and a fine-tuned EfficientNet-B0) run only when a GPU "
+              "is present: choose Runtime → Change runtime type → GPU.", execute=False),
 ]
 HOME = str(Path.home())
 
@@ -150,7 +158,7 @@ def main(do_exec=True):
         n_out = sum(bool(c.outputs) for c in nb.cells if c.cell_type == "code")
         n_code = sum(c.cell_type == "code" for c in nb.cells)
         size = inst_path.stat().st_size
-        assert size < 3e6, (spec["file"], size)
+        assert size < 4e6, (spec["file"], size)
         report[spec["file"]] = dict(instructor_bytes=size, student_bytes=(out / f"{spec['file']}_STUDENT.ipynb").stat().st_size,
                                     code_cells=n_code, cells_with_output=n_out, errors=n_err,
                                     executed_here=executed_here or (spec["execute"] and not do_exec))

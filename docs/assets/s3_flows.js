@@ -4,8 +4,8 @@
   const N = (id, x, y, label, kind, detail, sub, w, h) => ({ id, x, y, label, kind, detail, sub, w, h });
   const E = (from, to, label, extra) => Object.assign({ from, to, label }, extra || {});
   const S = (on, text) => ({ on, text });
-  const k = (window.S3_DATA || {}).k || { cs1: {}, cs2: {}, cs3: {} };
-  const c1 = k.cs1, c2 = k.cs2, c3 = k.cs3;
+  const k = (window.S3_DATA || {}).k || { cs1: {}, cs2: {}, cs3: {}, cs4: {} };
+  const c1 = k.cs1, c2 = k.cs2, c3 = k.cs3, c4 = k.cs4 || {};
   const F = {};
 
   // ------------------------------------------------------------------ the 7-point checklist
@@ -128,6 +128,29 @@
       S(["pool", "out"], "Measure the last qubit: 51 trained numbers in all."),
       S(["out", "tiny"], "Main contest: equally tiny classical CNNs, same training budget."),
       S(["tiny", "lr", "big"], "Honesty controls: a 9-weight logistic regression and an ordinary CNN."),
+      S(["big", "test"], "Ten repeats and paired tests decide.")],
+  };
+
+  F.s3_cs4 = {
+    title: "Case study 4: from a potato field photo to a fair QCNN-vs-CNN contest", w: 960, h: 330,
+    nodes: [
+      N("img", 75, 70, "Field photo", "data", "Smartphone photos of potato leaves from Central Java, 7 classes labelled by plant pathologists (Shabrina et al. 2024). Real backgrounds and light.", (c4.cleaning ? c4.cleaning.files.toLocaleString("en") : "3,076") + " photos", 120),
+      N("clean", 225, 70, "Clean the data", "warn", "Remove the files that sit in two classes, keep one copy of exact duplicates, and keep near-copies of the same leaf together in every split. " + (c4.cleaning ? c4.cleaning.kept.toLocaleString("en") : "3,015") + " photos remain.", "duplicates out", 130),
+      N("eff", 385, 70, "EfficientNet-B0", "process", "A classical network trained on ImageNet, frozen, describes each photo with 1 280 numbers.", "1 280 numbers", 130),
+      N("pca", 540, 70, "PCA → 8 numbers", "process", "Principal component analysis fitted on the training photos keeps 8 numbers: one per qubit.", "same 8 for all", 130),
+      N("q", 700, 70, "8-qubit QCNN", "ai", "Angle encoding, three rounds of convolution and pooling, one qubit measured: 51 trained numbers (seven of them vote for the 7-class task).", "51 weights", 130),
+      N("tiny", 870, 70, "Tiny CNNs, 26 / 44", "model", "Equally small classical CNNs on the same 8 numbers, same training budget.", "same size", 130),
+      N("lr", 870, 250, "Logistic regression", "model", "The simplest sensible baseline on the same 8 numbers.", "9 weights", 140),
+      N("big", 680, 250, "Fine-tuned EfficientNet", "model", "A classical network that sees the whole photo (224 × 224), fine-tuned on a GPU: the practical reference.", "4 million weights", 160),
+      N("test", 470, 250, "10 repeats, Holm tests", "output", "Grouped splits so no photo is in both training and test, balanced accuracy, paired Wilcoxon tests with Holm correction.", "verdict", 160),
+    ],
+    edges: [E("img", "clean"), E("clean", "eff"), E("eff", "pca"), E("pca", "q"), E("q", "tiny", "", { dashed: true }), E("tiny", "lr"), E("lr", "big"), E("big", "test")],
+    steps: [S(["img", "clean"], "First check the published data: duplicates and double labels are removed."),
+      S(["clean", "eff"], "A frozen classical network turns each photo into 1 280 numbers."),
+      S(["eff", "pca"], "PCA keeps 8 numbers: the bottleneck of an 8-qubit circuit."),
+      S(["pca", "q"], "The quantum CNN classifies from those 8 numbers."),
+      S(["q", "tiny"], "Main contest: equally tiny classical CNNs. The QCNN never collapses; they sometimes do."),
+      S(["tiny", "lr", "big"], "Honesty controls: logistic regression on the same numbers and a fine-tuned network on the whole photo."),
       S(["big", "test"], "Ten repeats and paired tests decide.")],
   };
 

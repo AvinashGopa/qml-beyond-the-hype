@@ -23,8 +23,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import shared as S  # noqa: E402
 from sitebuild import COLAB, DOCS, flow_block, md, page_shell, render_code, render_md  # noqa: E402
 
-META = {"key": "s3", "page": "cases.html", "title": "Beyond the hype, tested: three honest head-to-heads",
-        "hi": "केस अध्ययन: प्रचार की कसौटी", "short": "Three honest head-to-heads"}
+META = {"key": "s3", "page": "cases.html", "title": "Beyond the hype, tested: four honest head-to-heads",
+        "hi": "केस अध्ययन: प्रचार की कसौटी", "short": "Four honest head-to-heads"}
 e = html.escape
 V = {}
 KATEX = "https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/"
@@ -55,8 +55,15 @@ def F(name, caption):
 
 
 def set_values(K):
-    k1, k2, k3 = K["cs1"], K["cs2"], K["cs3"]
+    k1, k2, k3, k4 = K["cs1"], K["cs2"], K["cs3"], K["cs4"]
     V.update({
+        "c4.files": f'{k4["cleaning"]["files"]:,}', "c4.conf": k4["cleaning"]["conflicting_label_copies"], "c4.same": k4["cleaning"]["same_class_copies"],
+        "c4.kept": f'{k4["cleaning"]["kept"]:,}', "c4.groups": k4["cleaning"]["near_duplicate_groups"],
+        "c4.b26": k4["beats26"], "c4.sig26": k4["sig26"], "c4.sig44": k4["sig44"], "c4.lr": k4["lr_beats"], "c4.lrp": f'{k4["lr_p_max"]:.3f}',
+        "c4.g26": k4["gain26_max"], "c4.lbf": k4["lbf44_diff"], "c4.lbfp": f'{k4["lbf44_p"]:.2f}',
+        "c4.st26": k4["stuck26"], "c4.st44": k4["stuck44"], "c4.stq": k4["stuckq"], "c4.runs": k4["runs"],
+        "c4.sq": k4["s_q"], "c4.sqpix": k4["s_qpix"], "c4.sq16": k4["s_q16"], "c4.s331": k4["s_c331"], "c4.slr": k4["s_lr"], "c4.s51": k4["s_c51"],
+        "c4.sprobe": k4["s_probe"], "c4.ssmall": k4["s_small"], "c4.sft": k4["s_ft"], "c4.sftacc": k4["s_ft_acc"], "c4.paper": k4["paper_acc"],
         "c1.cd": f'{k1["cd"]:.2f}', "c1.chi2": f'{k1["friedman_chi2"]:.1f}', "c1.qrc_rank": f'{k1["rank"]["QRC"]:.2f}',
         "c1.rf_rank": f'{k1["rank"]["RF"]:.2f}', "c1.svr_rank": f'{k1["rank"]["SVR"]:.2f}', "c1.vqr_rank": f'{k1["rank"]["VQR"]:.2f}',
         "c1.lstm_rank": f'{k1["rank"]["LSTM"]:.2f}', "c1.esn_rank": f'{k1["rank"]["ESN"]:.2f}',
@@ -92,6 +99,10 @@ def set_values(K):
     for i, t in enumerate(k3["tasks"]):
         for m, key in [("QCNN-SU4", "q"), ("CNN-26 paper", "c26"), ("CNN-44 paper", "c44"), ("LogReg", "lr"), ("SmallCNN", "big"), ("majority", "maj")]:
             V[f"c3.t{i}.{key}"] = s[t][m]
+    for i, t in enumerate(k4["tasks"]):
+        for key in ("q", "qpix", "c26", "c44", "lr", "probe", "big"):
+            V[f"c4.t{i}.{key}"] = k4["two"][t][key]
+        V[f"c4.t{i}.lq"], V[f"c4.t{i}.lc"] = k4["long_q"][t], k4["long_c44"][t]
     for lab, d in k3["stuck"].items():
         for i, t in enumerate(k3["tasks"]):
             V[f"c3.stuck.{lab}.{i}"] = d[t]
@@ -153,7 +164,7 @@ STYLE = '''<style>
 def part_intro():
     return T(r'''
 <section class="part s3" id="howtoread"><div class="part-head"><span class="tag">Start here</span><h1>How to read a quantum-vs-classical claim</h1></div>
-<p>Each of the three studies below began with a published or popular claim that quantum machine learning beats classical machine learning, and each
+<p>Each of the four studies below began with a published or popular claim that quantum machine learning beats classical machine learning, and each
 put it through the same tests. The speaker's seven-point checklist from the lecture (slide "A checklist for your next QML paper",
 <span class="hi" lang="hi">शोध-पत्र जाँच-सूची</span>) is the yardstick. Use it on any paper you read.</p>
 <div class="box key"><div class="box-title">A checklist for your next QML paper</div><ol class="check">
@@ -172,16 +183,16 @@ several seeds, thousands of test cases and paired tests.</div>
 weather numbers or the pixels of a photograph starts at a disadvantage; a quantum sensor that hands its signal over while it is still a quantum state does not.</p>
 ''' + F("s3_check", "Seven checks and one question about the data") + r'''
 <div class="box warn"><div class="box-title">Common misconception</div>"Quantum computers are faster, so quantum machine learning must be more accurate."
-Accuracy depends on the data, the model and how fairly the rivals were trained, not on the speed of the hardware. In two of the three studies the
-quantum model was matched or beaten as soon as the classical side was trained as carefully as the quantum side.</div>
+Accuracy depends on the data, the model and how fairly the rivals were trained, not on the speed of the hardware. In every study on classical data
+(weather, satellite images, leaf photos) the quantum model was matched or beaten as soon as the classical side was trained as carefully as the quantum side.</div>
 </section>''')
 
 
 def part_compare():
     return T(r'''
-<section class="part s3" id="compare"><div class="part-head"><span class="tag">At a glance</span><h1>Three studies side by side</h1></div>
+<section class="part s3" id="compare"><div class="part-head"><span class="tag">At a glance</span><h1>Four studies side by side</h1></div>
 <p>All quantum models here are <b>simulated</b> on ordinary computers (exact state-vector or density-matrix simulation); none ran on quantum hardware.
-The data in Case studies 1, 2B and 3 is real and public; the data in Case study 2A is simulated, because the sensor network it needs does not exist yet.</p>
+The data in Case studies 1, 2B, 3 and 4 is real and public; the data in Case study 2A is simulated, because the sensor network it needs does not exist yet.</p>
 <table class="plain wide cmp"><thead><tr><th></th><th>The question</th><th>Data</th><th>Quantum model</th><th>Best classical</th><th>Verdict</th></tr></thead><tbody>
 <tr><td><a href="#cs1">1 · Vidarbha forecasting</a></td><td>Can a quantum reservoir forecast crop-water demand (ET₀) at 1, 3, 7 days and El Niño at 1, 3, 6 months?</td>
 <td>Real: NASA POWER daily weather for six Vidarbha districts 2001–2025; NOAA Niño-3.4</td><td>6-qubit quantum reservoir (QRC); variational quantum regressor (VQR)</td>
@@ -196,12 +207,16 @@ The data in Case studies 1, 2B and 3 is real and public; the data in Case study 
 <tr><td><a href="#cs3">3 · Quantum CNN on crops</a></td><td>Does the 8-qubit QCNN of Hur, Kim &amp; Park (2022) beat a classical CNN on crop images?</td>
 <td>Real: EuroSAT tiles and iBean bean-leaf photos, six yes/no tasks</td><td>8-qubit QCNN, 51 weights</td><td>Logistic regression on the same 8 numbers; ordinary CNN on the full image</td>
 <td><span class="verdict win">partly wins</span><br>Beats an equally small 26-weight CNN on [[c3.b26]] of 6 tasks, significantly on both bean-disease tasks (spot vs rust [[c3.rq]] vs [[c3.rc]] %, p = [[c3.rp]]), because it always trains. <span class="verdict lose">loses</span><br>Level with a 44-weight CNN; logistic regression on the same 8 numbers beats it on all [[c3.lr]].</td></tr>
+<tr><td><a href="#cs4">4 · Quantum CNN on potato disease</a></td><td>Does the same QCNN tell potato leaf diseases apart in real field photos better than a classical CNN?</td>
+<td>Real: [[c4.files]] smartphone photos from Indonesian potato farms, 7 classes (Mendeley Data); [[c4.kept]] after removing duplicate and double-labelled files</td><td>8-qubit QCNN, 51 weights (7 of them, one per class, for the 7-class task)</td>
+<td>Logistic regression on the same 8 numbers; fine-tuned EfficientNet-B0 on the photo ([[c4.sft]] %)</td>
+<td><span class="verdict win">partly wins</span><br>Higher than an equally small 26-weight CNN on all [[c4.b26]] two-class tasks (significant on [[c4.sig26]]); never collapsed, the tiny CNNs did in [[c4.st26]] and [[c4.st44]] of [[c4.runs]] runs. <span class="verdict lose">loses</span><br>Logistic regression beats it on all [[c4.lr]]; on 7 classes [[c4.sq]] % against [[c4.sft]] %.</td></tr>
 </tbody></table>
 <div class="box interp"><div class="box-title">One sentence that ties them together</div>
 Quantum machine learning won clearly where the data was born quantum (Case study 2A), and only while the quantum state survived. On classical data
-it won partly, against classical models of the same small size: the QCNN beat a 26-weight CNN on [[c3.b26]] of 6 crop tasks (Case study 3), and the quantum
-reservoir beat its classical twin on [[c1.esn_w]] of 21 (Case study 1). But no quantum advantage survived fair, tuned classical baselines
-(weather tables, satellite images, leaf photos).</div>
+it won partly, against classical models of the same small size: the QCNN beat a 26-weight CNN on [[c3.b26]] of 6 crop tasks (Case study 3) and on
+[[c4.b26]] of 6 potato-disease tasks (Case study 4), and the quantum reservoir beat its classical twin on [[c1.esn_w]] of 21 (Case study 1). But no quantum
+advantage survived fair, tuned classical baselines (weather tables, satellite images, leaf photos).</div>
 </section>''')
 
 
@@ -399,6 +414,124 @@ until then the advantage is a design target, not a field result.</li>
 </section>''')
 
 
+def part_loop():
+    rows = [
+        ("Hands-on A · QAOA", "farm plan: 2 plots × 3 crops as a 6-variable QUBO", "|+⟩<sup>⊗6</sup>; p cost + mixer layers, 2p angles", "⟨H<sub>C</sub>⟩, then 4096 samples; COBYLA",
+         "best plan most likely; brute force over 64 plans is instant"),
+        ("Hands-on C · VQE", "H₂ and N₂ Hamiltonians (15 and 419 Pauli terms)", "Hartree–Fock bit-string; excitation gates (1 and 117 angles)", "⟨H⟩; gradient descent",
+         "H₂ exact; N₂ 97.2 % of the correlation energy, 3.58 mHa error"),
+        ("Hands-on B · VQC", "200 rows, rice or jute, 4 features", "R<sub>Y</sub> angles; 2 entangling layers, 25 parameters", "mean ⟨Z⟩; squared error; Adam",
+         "0.883, below random forest 0.938 and logistic regression 0.903"),
+        ("CS1 · quantum reservoir", "daily ET₀ at 6 Vidarbha sites; Niño-3.4", "input by resetting one qubit; <b>fixed</b> random Ising dynamics, nothing quantum is trained",
+         "⟨Z<sub>i</sub>⟩, ⟨Z<sub>i</sub>Z<sub>j</sub>⟩ as features; ridge regression in closed form (no loop)", "best on [[c1.qrc_wins]] of 21 tasks, [[c1.qrc_place]]th of 11"),
+        ("CS1 · VQR", "same series", "data re-uploading; trainable rotations + CNOTs", "⟨Z<sub>i</sub>⟩ + linear head; gradient training",
+         "[[c1.vqr_place]]th of 11; nominally best on 2 of 21 tasks, not significant"),
+        ("CS2A · quantum sensors", "simulated gravity phases on 4–16 sensor qubits: <b>data born quantum</b>", "encoding is the physics itself; trainable weights c<sub>m</sub>, b",
+         "one bit per shot, majority vote; Adam", "<b>wins</b> [[c2.nwin]] of [[c2.nset]] settings, up to [[c2.r16]]× fewer shots; simulation only"),
+        ("CS2B · hybrid QNN", "EuroSAT images, 10 classes", "CNN → 8 numbers → 4-qubit circuit", "16 probabilities (800 shots) → dense layer; Adam",
+         "[[c2.q50]] %, not the published 92 %; same CNN trained alike [[c2.adam50]] %"),
+        ("CS3 · QCNN", "EuroSAT and bean-leaf images → 8 PCA numbers", "R<sub>Y</sub> angles; 8-qubit QCNN, 51 parameters", "probability of one qubit; cross-entropy; Nesterov",
+         "beats a 26-weight CNN on [[c3.b26]] of 6; logistic regression wins all 6"),
+        ("CS4 · QCNN", "potato field photos → EfficientNet features → 8 PCA numbers", "same QCNN", "same",
+         "beats a 26-weight CNN on [[c4.b26]] of 6; logistic regression wins all [[c4.lr]]; 7 classes [[c4.sq]] % vs [[c4.sft]] %"),
+    ]
+    body = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td><td>{r}</td></tr>" for a, b, c, d, r in rows)
+    return T(r'''
+<section class="part s3" id="loop"><div class="part-head"><span class="tag">One idea behind all of them</span><h1>Every study on the hybrid loop of a variational quantum model</h1></div>
+<p>QAOA, VQE and the VQC of the hands-ons, and the quantum models of the four case studies, are all the same loop
+(''' + hi("hybrid quantum-classical", "संकर क्वांटम-शास्त्रीय") + r'''): a quantum computer prepares a state and measures it; an ordinary computer
+turns the measurements into a cost and chooses new angles. Reading each study box by box shows what the quantum circuit was asked to do, and why it won or lost.
+Theory notes: <a href="assets/notes_Variational_Quantum_Models.pdf" target="_blank" rel="noopener">QUBO, QAOA, VQE and VQC (PDF, 16 pages)</a> ·
+<a href="assets/notes_Variational_Quantum_Models.docx" download>Word version</a> · companion notebook: <a href="#nb-loop">below</a>.</p>
+''' + fig("s3_loop", "<b>The hybrid loop of a variational quantum model.</b> Boxes 2–4 run on the quantum computer (here a simulator), box 5 on an ordinary "
+              "computer; the loop repeats until the cost stops improving.") + r'''
+<table class="plain wide"><thead><tr><th>Study</th><th>Box 1 · input</th><th>Boxes 2–3 · encoding and trainable circuit</th><th>Boxes 4–5 · measure and optimiser</th><th>Result</th></tr></thead>
+<tbody>''' + body + r'''</tbody></table>
+<div class="box interp"><div class="box-title">Three lessons from the table</div><ol>
+<li><b>Box 1 decides whether quantum can win.</b> The only clear win came when the data was born quantum (Case study 2A). On weather series, crop features and
+photographs a tuned classical model matched or beat every variational quantum model.</li>
+<li><b>Box 2 is the bottleneck for classical data.</b> Every image study first squeezed the picture into 8 numbers with a classical method, because 8 qubits
+take 8 angles. Most of the useful work was then done classically, and a linear model on the same 8 numbers was enough.</li>
+<li><b>Box 5 must be compared fairly.</b> Two "quantum wins" shrank once the classical side was trained as carefully (Case studies 2B, 3 and 4). The real strength
+of the QCNN is reliability: with the same tiny number of weights it never collapsed to one class.</li></ol></div>
+<p class="small">Note: the quantum reservoir of Case study 1 is not variational in the strict sense (its circuit is fixed and only the read-out is trained); the
+variational regressor of the same study is the true variational model.</p>
+</section>''')
+
+
+def part_cs4():
+    tasks = V_TASKS4
+    rows = "".join(f"<tr><td>{e(t)}</td><td class='num'><b>{V[f'c4.t{i}.q']}</b></td><td class='num'>{V[f'c4.t{i}.c26']}</td><td class='num'>{V[f'c4.t{i}.c44']}</td>"
+                   f"<td class='num'>{V[f'c4.t{i}.lr']}</td><td class='num'>{V[f'c4.t{i}.probe']}</td><td class='num'>{V[f'c4.t{i}.big']}</td></tr>"
+                   for i, t in enumerate(tasks))
+    table = ('<table class="plain wide"><thead><tr><th>Task (balanced accuracy, %, mean of 10 repeats)</th><th>QCNN, 51</th><th>CNN, 26</th><th>CNN, 44</th>'
+             f'<th>Logistic regression, 9</th><th>Linear probe, 1 280 features</th><th>Ordinary CNN, photo (3 repeats)</th></tr></thead><tbody>{rows}</tbody></table>')
+    return T(r'''
+<section class="part s3" id="cs4"><div class="part-head"><span class="tag">Case study 4 · real field photos</span><h1>Can a quantum CNN recognise potato leaf diseases in field photos?</h1></div>
+<p class="small">Hindi: <span class="hi" lang="hi">क्या क्वांटम CNN खेत की तस्वीरों में आलू के रोग पहचान सकता है?</span> · slides: <a href="assets/s3_CS4_QCNN_Potato_Disease_slides.pdf" target="_blank" rel="noopener">CS4 deck (PDF)</a> ·
+<a href="assets/s3_CS4_QCNN_Potato_Disease_Report.pdf" target="_blank" rel="noopener">full report (PDF, 11 pages)</a> · notebook: <a href="#nb-cs4">below</a></p>
+
+<h2 id="cs4-story">The field question</h2>
+<div class="story">Late blight (<i>Phytophthora infestans</i>), the disease behind the Irish famine, can destroy a potato field within days in cool, wet weather.
+An extension worker with a smartphone wants a first answer on the spot: is this leaf healthy, and if not, is it late blight, a fungal spot, bacterial wilt,
+a virus, insects or nematodes? Shabrina and colleagues (2024, <i>Data in Brief</i>) published [[c4.files]] such photos from potato farms in Central Java,
+labelled by plant pathologists into seven classes, taken in the field with real backgrounds, not on a lab table. Case study 3 used clean satellite tiles and
+lab-style bean photos; this is the harder, real-world version of the same question.</div>
+
+<h2 id="cs4-data">First, clean the data</h2>
+''' + fig("s3_cs4_photos", "<b>The photos.</b> Three random photos per class after cleaning. Backgrounds, distance, light and angle all vary: these are field photos, "
+          "not lab images.") + r'''
+<div class="box warn"><div class="box-title">What a careful look at the published dataset found</div><ul>
+<li><b>[[c4.conf]] files are copies of the same 6 photos filed in two different classes</b> (a photo cannot be both fungal and pest). All of them were removed.</li>
+<li><b>[[c4.same]] photos appear twice in the same class</b>, most of them in late blight; one copy of each was kept.</li>
+<li>Pairs of photos of the same leaf taken seconds apart were found by image similarity and checked by eye; they form [[c4.groups]] groups that are always kept
+on the same side of every train/test split.</li></ul>
+That leaves <b>[[c4.kept]] photos</b>. Without this step a copy of a test photo can sit in the training set and every model looks better than it is.</div>
+''' + fig("s3_cs4_conflict", "<b>The same photo, two labels.</b> The six photos that sit in two classes of the published dataset (identical files). Above each: the two folders.") + r'''
+
+<h2 id="cs4-method">The method</h2>
+<div class="lens"><b>In plain words</b>Exactly the quantum CNN of Case study 3 (8 qubits, 51 weights). A photo has 1 500 × 1 500 × 3 numbers, the QCNN takes 8, so
+the photo is first described by a classical, frozen <b>EfficientNet-B0</b> network (1 280 numbers) and then squeezed to 8 by PCA. Six yes/no field questions
+(healthy vs diseased, late blight vs healthy, late blight vs fungal, bacterial wilt vs virus, insects vs fungal, nematode vs healthy) and one 7-class task, where
+seven QCNNs vote (one per class). Every model sees the same 8 numbers, the same photos and the same grouped splits; 10 repeats; paired Wilcoxon tests with
+Holm correction. Because the classes are unequal, the score is <b>balanced accuracy</b> (the average of the per-class recalls; guessing gives 50 % on two
+classes and 14.3 % on seven).</div>
+''' + F("s3_cs4", "Case study 4: from a field photo to a fair QCNN-vs-CNN contest") + r'''
+
+<h2 id="cs4-results">The honest results</h2>
+''' + fig("s3_cs4_two", "<b>Result 1: six yes/no questions.</b> On the 8 EfficientNet numbers the QCNN (violet) is ahead of the equally small 26-weight CNN on all "
+          "[[c4.b26]] tasks, significantly (Holm) on [[c4.sig26]], by up to [[c4.g26]] points. Against the 44-weight CNN no difference is significant (late blight vs fungal "
+          "+[[c4.lbf]] points, Holm p = [[c4.lbfp]]). Logistic regression on the same 8 numbers (grey) beats the QCNN on all [[c4.lr]] tasks (Holm p ≤ [[c4.lrp]]).") + r'''
+''' + table + r'''
+<h3 id="cs4-wins">Why the QCNN wins against tiny CNNs: it never collapses</h3>
+<p>Out of [[c4.runs]] runs on the 8 EfficientNet numbers, the 26-weight CNN got stuck at a single class in <b>[[c4.st26]]</b>, the 44-weight CNN in <b>[[c4.st44]]</b>,
+the QCNN in <b>[[c4.stq]]</b>. As in Case study 3 the quantum model's edge is reliability, not extra power. On raw pixels (8 PCA numbers of the image itself) every
+small model was close to guessing on most tasks: the features, not the circuit, carry the information.</p>
+''' + fig("s3_cs4_seven", "<b>Result 2: all seven classes.</b> Seven QCNNs voting reach [[c4.sq]] % balanced accuracy ([[c4.sqpix]] % on pixels, [[c4.sq16]] % with 16 numbers); "
+          "an equally small 51-weight CNN [[c4.s51]] %, a 331-weight CNN [[c4.s331]] %, logistic regression [[c4.slr]] %. Models that see more of the photo do far better: "
+          "linear probe on all 1 280 features [[c4.sprobe]] %, an ordinary CNN from scratch [[c4.ssmall]] %, a fine-tuned EfficientNet-B0 <b>[[c4.sft]] %</b>.") + r'''
+<div class="box stat"><div class="box-title">How does [[c4.sft]] % compare with the dataset paper?</div>
+The dataset authors reported [[c4.paper]] % accuracy for a fine-tuned EfficientNetV2B3 on one 90/10 split of the uncleaned data. Here the fine-tuned EfficientNet-B0
+reached [[c4.sftacc]] % accuracy ([[c4.sft]] % balanced) over five grouped splits of the cleaned data. The numbers are not directly comparable (different
+training recipe, and our test sets contain no copies of training photos), but an ordinary classical pipeline clearly does well on this dataset.</div>
+''' + fig("s3_cs4_confusion", "<b>Where the best classical model still errs.</b> Confusion matrix of the fine-tuned EfficientNet-B0 (pooled over five test sets, rows sum "
+          "to 100 %). Late blight is sometimes called fungal, fungal is sometimes called insect damage.", wide=False) + r'''
+''' + fig("s3_cs4_few", "<b>Result 3: very few labelled photos.</b> On late blight vs fungal the QCNN stays ahead of the 44-weight CNN at every training size; on healthy "
+          "vs late blight they are level. Logistic regression is ahead of the QCNN at every size on both tasks, even with 10 photos per class.") + r'''
+<h3 id="cs4-limits">Limitations</h3>
+<ul><li>Simulated, noise-free circuits; no quantum hardware.</li>
+<li>The quantum model never saw the photo: a classical network did the seeing, and PCA kept 8 of its 1 280 numbers. This is the same bottleneck as Case study 3.</li>
+<li>The ordinary CNN and the fine-tuned EfficientNet were run with fewer repeats (3–5) than the small models (10), as references, not in the head-to-head.</li>
+<li>One dataset, one region (Central Java), photos of one season.</li></ul>
+<div class="box try" id="cs4-change"><div class="box-title">What would change the verdict</div><ul>
+<li>A quantum model that takes in far more of the photo (more qubits, or a better encoding) and then beats logistic regression and a fine-tuned CNN on the same splits.</li>
+<li>A test on quantum data, where the QCNN was designed to work.</li></ul></div>
+<div class="box interp"><div class="box-title">Take-home</div>On real potato field photos the QCNN is the most <b>reliable</b> of the tiny models, but a plain
+logistic regression on the same 8 numbers is more accurate, and a fine-tuned classical network that sees the whole photo reaches [[c4.sft]] %. For farmers today,
+the useful model is the classical one; the dataset cleaning matters as much as the model.</div>
+</section>''')
+
+
 def stuck_table():
     tasks = V_TASKS
     head = "".join(f"<th>{e(t.replace('EuroSAT: ', '').replace('iBean: ', 'bean '))}</th>" for t in tasks)
@@ -530,6 +663,13 @@ NB_PAGES = [
     ("nb-cs3", "CS3_QCNN_vs_CNN_Crop_Images", "Case study 3 · Quantum CNN vs classical CNN on crop images",
      "The full study: simulator checked against PennyLane, experiments E1–E4 with 10 repeats, figures and tables. The three helper modules are written by "
      "%%writefile cells, so the notebook needs no upload."),
+    ("nb-cs4", "CS4_QCNN_vs_CNN_Potato_Disease", "Case study 4 · Quantum CNN vs classical CNN on potato leaf disease photos",
+     "The full study: download with hash check, data cleaning (duplicate and double-labelled photos), frozen EfficientNet-B0 features, QCNN and tiny CNNs on "
+     "six yes/no tasks and seven classes, logistic regression, linear probe, and (with a GPU) an ordinary CNN and a fine-tuned EfficientNet-B0. Four helper "
+     "modules are written by %%writefile cells. On a free Colab CPU set N_SEEDS = 3; choose a GPU runtime for the reference networks."),
+    ("nb-loop", "Notes_Hybrid_Loop_QUBO_QAOA_VQE_VQC", "Companion · One hybrid loop, three algorithms: QUBO + QAOA, VQE and VQC",
+     "Writes the hybrid loop once as a Python function and runs it on the farm QUBO with QAOA (6 qubits), on H₂ with VQE (4 qubits) and on rice vs jute "
+     "with a VQC (4 qubits), with three exercises. PennyLane only; about one minute on a free Colab CPU. Goes with the theory notes (PDF)."),
 ]
 
 
@@ -573,7 +713,7 @@ def part_notebooks():
            'most of it the data download) and show the saved outputs of the others. Case study 3 needs about 40 minutes on a free Colab CPU even with '
            '<code>N_SEEDS = 3</code>: set it as homework.</div>']
     for nbid, file, title, intro in NB_PAGES:
-        size = nbinfo[file]["instructor_bytes"] / 1e6
+        size = (nbinfo[file]["instructor_bytes"] if file in nbinfo else (ROOT / "notebooks" / f"{file}_INSTRUCTOR.ipynb").stat().st_size) / 1e6
         out.append(f'''<h2 id="{nbid}">{e(title)}</h2><p>{e(intro)}</p>
 <div class="nb-actions"><a class="btn colab" href="{COLAB}{file}_STUDENT.ipynb" target="_blank" rel="noopener">Open in Colab (participant copy)</a>
 <a class="btn ghost" href="{COLAB}{file}_INSTRUCTOR.ipynb" target="_blank" rel="noopener">Open in Colab (with outputs)</a>
@@ -586,8 +726,10 @@ def part_notebooks():
 REFERENCES = '''
 <li>Allen R.G., Pereira L.S., Raes D., Smith M. (1998) <em>Crop evapotranspiration: guidelines for computing crop water requirements</em>. FAO Irrigation and Drainage Paper 56. FAO, Rome.</li>
 <li>Bowles J., Ahmed S., Schuld M. (2024) Better than classical? The subtle art of benchmarking quantum machine learning models. arXiv:2403.07059.</li>
+<li>Cerezo M., Arrasmith A., Babbush R., et al. (2021) Variational quantum algorithms. <em>Nature Reviews Physics</em> 3: 625–644.</li>
 <li>Cong I., Choi S., Lukin M.D. (2019) Quantum convolutional neural networks. <em>Nature Physics</em> 15: 1273–1278.</li>
 <li>Cooke A.-K., Champollion C., Le Moigne N. (2021) First evaluation of an absolute quantum gravimeter (AQG#B01) for future field experiments. <em>Geoscientific Instrumentation, Methods and Data Systems</em> 10: 65–79.</li>
+<li>Farhi E., Goldstone J., Gutmann S. (2014) A quantum approximate optimization algorithm. arXiv:1411.4028.</li>
 <li>Degen C.L., Reinhard F., Cappellaro P. (2017) Quantum sensing. <em>Reviews of Modern Physics</em> 89: 035002.</li>
 <li>Demšar J. (2006) Statistical comparisons of classifiers over multiple data sets. <em>Journal of Machine Learning Research</em> 7: 1–30.</li>
 <li>Diebold F.X., Mariano R.S. (1995) Comparing predictive accuracy. <em>Journal of Business &amp; Economic Statistics</em> 13: 253–263.</li>
@@ -603,9 +745,12 @@ REFERENCES = '''
 <li>Martínez-Peña R., Giorgi G.L., Nokkala J., Soriano M.C., Zambrini R. (2021) Dynamical phase transitions in quantum reservoir computing. <em>Physical Review Letters</em> 127: 100502.</li>
 <li>McClean J.R., Boixo S., Smelyanskiy V.N., Babbush R., Neven H. (2018) Barren plateaus in quantum neural network training landscapes. <em>Nature Communications</em> 9: 4812.</li>
 <li>Nakajima K., Fujii K., Negoro M., Mitarai K., Kitagawa M. (2019) Boosting computational power through spatial multiplexing in quantum reservoir computing. <em>Physical Review Applied</em> 11: 034021.</li>
+<li>Peruzzo A., McClean J., Shadbolt P., et al. (2014) A variational eigenvalue solver on a photonic quantum processor. <em>Nature Communications</em> 5: 4213.</li>
 <li>Pesah A., Cerezo M., Wang S., Volkoff T., Sornborger A.T., Coles P.J. (2021) Absence of barren plateaus in quantum convolutional neural networks. <em>Physical Review X</em> 11: 041011.</li>
 <li>Sebastianelli A., Zaidenberg D.A., Spiller D., Le Saux B., Ullo S.L. (2022) On circuit-based hybrid quantum neural networks for remote sensing imagery classification. <em>IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing</em> 15: 565–580. Code: github.com/ESA-PhiLab/QNN4EO.</li>
+<li>Shabrina N.H., Indarti S., Maharani R., et al. (2024) A novel dataset of potato leaf disease in uncontrolled environment. <em>Data in Brief</em> 52: 109955. Data: Mendeley Data doi:10.17632/ptz377bwb8.1.</li>
 <li>Stray B. et al. (2022) Quantum sensing for gravity cartography. <em>Nature</em> 602: 590–594.</li>
+<li>Tan M., Le Q.V. (2019) EfficientNet: rethinking model scaling for convolutional neural networks. <em>Proceedings of the 36th International Conference on Machine Learning</em>, PMLR 97: 6105–6114.</li>
 <li>Xia Y., Li W., Zhuang Q., Zhang Z. (2021) Quantum-enhanced data classification with a variational entangled sensor network. <em>Physical Review X</em> 11: 021047.</li>
 <li>Zhuang Q., Zhang Z. (2019) Physical-layer supervised learning assisted by an entangled sensor network. <em>Physical Review X</em> 9: 041023.</li>
 <li>Data: NASA POWER (power.larc.nasa.gov; MERRA-2 based); NOAA PSL Niño-3.4 anomaly (psl.noaa.gov); EuroSAT RGB (Zenodo record 7711810); iBean and MNIST/Fashion-MNIST via Hugging Face.</li>
@@ -620,11 +765,15 @@ def part_downloads():
             ("s3_CS2_Where_QML_Wins_slides.pdf", "Case study 2 slides: entangled quantum sensors (simulation) and the EuroSAT replication"),
             ("s3_CS2_Presenter_Guide.pdf", "Case study 2 presenter's guide: every slide explained, board work, likely questions (19 pages)"),
             ("s3_CS3_QCNN_Crop_Images_slides.pdf", "Case study 3 slides: quantum CNN vs classical CNN on crop images"),
-            ("s3_CS3_QCNN_Crop_Images_Report.pdf", "Case study 3 full report with methods, tables and references (12 pages)")]
-    prow = "".join(f'<tr><td><a href="assets/{f}" target="_blank" rel="noopener">{f.replace("s3_", "")}</a></td><td>{e(d)}</td></tr>' for f, d in pdfs)
+            ("s3_CS3_QCNN_Crop_Images_Report.pdf", "Case study 3 full report with methods, tables and references (12 pages)"),
+            ("s3_CS4_QCNN_Potato_Disease_slides.pdf", "Case study 4 slides: quantum CNN vs classical CNN on potato leaf disease photos (12 slides)"),
+            ("s3_CS4_QCNN_Potato_Disease_Report.pdf", "Case study 4 full report: data cleaning, methods, tables and references (11 pages)"),
+            ("notes_Variational_Quantum_Models.pdf", "Theory notes: QUBO, QAOA, VQE and VQC, and every case study on the hybrid loop (16 pages)"),
+            ("notes_Variational_Quantum_Models.docx", "The same theory notes as an editable Word file")]
+    prow = "".join(f'<tr><td><a href="assets/{f}" target="_blank" rel="noopener">{f.replace("s3_", "").replace("notes_", "")}</a></td><td>{e(d)}</td></tr>' for f, d in pdfs)
     return f'''<section class="part s3" id="downloads"><div class="part-head"><span class="tag">Part D</span><h1>Downloads and references</h1></div>
 <h2>Notebooks</h2><table class="plain wide"><thead><tr><th>Notebook</th><th>Download</th><th>Colab</th></tr></thead><tbody>{rows}</tbody></table>
-<h2>Slides, guide and report</h2><table class="plain wide"><thead><tr><th>File</th><th>Contents</th></tr></thead><tbody>{prow}</tbody></table>
+<h2>Slides, guides, reports and notes</h2><table class="plain wide"><thead><tr><th>File</th><th>Contents</th></tr></thead><tbody>{prow}</tbody></table>
 <p class="small">The Case study 1 research manuscript is an unpublished draft and is not distributed here; the page summarises its results from the
 study's result files. Numbers on this page: <code>results/s3_keys.json</code> (written by <code>scripts/s3_export.py</code> from the speaker's result files).</p>
 <h2>References</h2><ul class="refs">{REFERENCES}</ul></section>'''
@@ -634,7 +783,7 @@ study's result files. Numbers on this page: <code>results/s3_keys.json</code> (w
 def side_nav():
     a = [f'<nav id="side"><a class="brand" href="index.html"><img src="assets/avyagraha_logo_white.png" alt="Avyagraha">'
          f'<b>Case studies<br><span>{e(META["short"])}</span></b></a>', '<a class="nbh" href="#top">Overview</a>',
-         '<a href="#howtoread">How to read a quantum claim</a>', '<a href="#compare">Three studies side by side</a>',
+         '<a href="#howtoread">How to read a quantum claim</a>', '<a href="#compare">Four studies side by side</a>', '<a href="#loop">Every study on the hybrid loop</a>',
          '<div class="grp">Case study 1 · Vidarbha</div>', '<a class="nbh" href="#cs1">Quantum reservoir forecasting</a>',
          '<a href="#cs1-story">The farm question</a>', '<a href="#cs1-method">Method</a>', '<a href="#cs1-results">Results</a>',
          '<a href="#cs1-wins">Where quantum wins</a>', '<a href="#cs1-limits">Limitations</a>', '<a href="#cs1-change">What would change it</a>',
@@ -644,9 +793,13 @@ def side_nav():
          '<div class="grp">Case study 3 · Quantum CNN</div>', '<a class="nbh" href="#cs3">QCNN vs CNN on crop images</a>',
          '<a href="#cs3-story">The field question</a>', '<a href="#cs3-method">Method</a>', '<a href="#cs3-results">Results</a>',
          '<a href="#cs3-wins">Why it wins: it always trains</a>', '<a href="#cs3-limits">Limitations</a>', '<a href="#cs3-change">What would change it</a>',
+         '<div class="grp">Case study 4 · Potato disease</div>', '<a class="nbh" href="#cs4">QCNN vs CNN on field photos</a>',
+         '<a href="#cs4-story">The field question</a>', '<a href="#cs4-data">Cleaning the data</a>', '<a href="#cs4-method">Method</a>',
+         '<a href="#cs4-results">Results</a>', '<a href="#cs4-wins">Why it never collapses</a>', '<a href="#cs4-limits">Limitations</a>',
+         '<a href="#cs4-change">What would change it</a>',
          '<div class="grp">Part C · Explorers</div>', '<a href="#c-cs1">C1 · Ranking and tasks</a>', '<a href="#c-cs2">C2 · Shots and coherence</a>',
          '<a href="#c-cs3">C3 · QCNN vs rivals</a>',
-         '<div class="grp">Notebooks (Colab)</div>'] + [f'<a href="#{i}">{e(t.split(" · ", 1)[0] + (" · Part " + t.split("Part ")[1][0] if "Part " in t else ""))}</a>' for i, _, t, _ in NB_PAGES] + [
+         '<div class="grp">Notebooks (Colab)</div>'] + [f'<a href="#{i}">{e(t.split(" · ", 1)[0] + (" · Part " + t.split("Part ")[1][0] if "Part " in t else "")).replace("Companion", "Companion · hybrid loop")}</a>' for i, _, t, _ in NB_PAGES] + [
          '<div class="grp">Part D</div>', '<a href="#downloads">Downloads &amp; references</a>',
          '<div class="grp">More</div>', '<a href="index.html">Course home</a>', '<a href="story.html">The story</a>',
          '<a href="basics.html">Session 1 · Building blocks</a>', '<a href="handson.html">Session 2 · QML in practice</a>',
@@ -661,7 +814,8 @@ def glance():
              ("[[c2.nwin]] of [[c2.nset]]", "simulated settings in which an entangled quantum-sensor network beats the best of 7 tuned classical models (16 qubits, 64 shots: [[c2.q16]] % vs [[c2.c16]] %)"),
              ("[[c2.r16]]×", "fewer shots for 80 % accuracy with 16 entangled sensors, but only above about [[c2.eta16]] % coherence per qubit; no such network exists yet"),
              ("92 → [[c2.q50]] %", "published hybrid quantum CNN on EuroSAT, not reproduced; the same classical CNN trained alike: [[c2.adam50]] %, a modern CNN [[c2.strong]] % (Case study 2B)"),
-             ("[[c3.b26]] of 6 · 0 of 6", "crop tasks where the quantum CNN beats an equally tiny 26-weight CNN · where it beats a 9-weight logistic regression (Case study 3)")]
+             ("[[c3.b26]] of 6 · 0 of 6", "crop tasks where the quantum CNN beats an equally tiny 26-weight CNN · where it beats a 9-weight logistic regression (Case study 3)"),
+             ("[[c4.sq]] → [[c4.sft]] %", "seven potato diseases in field photos: seven voting quantum CNNs vs a fine-tuned classical EfficientNet; the QCNN never collapsed, the tiny CNNs did in [[c4.st26]] of [[c4.runs]] runs (Case study 4)")]
     return T('<div class="glance">' + "".join(f'<div class="stat-tile"><div class="num">{a}</div><div class="lbl">{b}</div></div>' for a, b in tiles) + "</div>")
 
 
@@ -674,18 +828,20 @@ def build():
     quiz()
     global V_TASKS
     V_TASKS = K["cs3"]["tasks"]
+    global V_TASKS4
+    V_TASKS4 = K["cs4"]["tasks"]
     set_values(K)
     hero = f'''<header class="hero" id="top"><div class="wrap">
  <div class="hero-top"><a href="{S.SITE}" target="_blank" rel="noopener"><img src="assets/avyagraha_logo_white.png" alt="Avyagraha" class="hero-logo"></a>
  <div><div class="kicker">{S.PROGRAMME}</div>
  <h1>Case studies · {e(META["title"])}</h1>
  <div class="hi-sub"><span class="hi" lang="hi">{META["hi"]}</span></div></div></div>
- <p class="lead">Three finished studies by the speaker put published and popular "quantum beats classical" claims to a fair test on agriculture and climate
- problems: forecasting crop-water demand and El Niño in Vidarbha, finding an aquifer with quantum gravity sensors, and recognising crops and bean diseases in
- images. Each comes with its data, figures, statistics and a Colab notebook, and each ends with an honest verdict: where quantum won, why, and what beat it.</p>
+ <p class="lead">Four finished studies by the speaker put published and popular "quantum beats classical" claims to a fair test on agriculture and climate
+ problems: forecasting crop-water demand and El Niño in Vidarbha, finding an aquifer with quantum gravity sensors, recognising crops and bean diseases in
+ images, and recognising potato leaf diseases in real field photos. Each comes with its data, figures, statistics and a Colab notebook, and each ends with an honest verdict: where quantum won, why, and what beat it.</p>
  <div class="person">{S.AUTHOR}<small>{S.ROLE}, {S.FIRM} · <a href="{S.SITE}" target="_blank" rel="noopener">www.aviqlabs.com</a></small></div>
  <div class="cta"><a class="btn" href="#howtoread">How to read a claim</a><a class="btn" href="#cs1">Case study 1</a><a class="btn" href="#cs2">Case study 2</a>
- <a class="btn" href="#cs3">Case study 3</a><a class="btn ghost" href="#explore">Explorers</a><a class="btn ghost" href="#notebooks">Notebooks</a>
+ <a class="btn" href="#cs3">Case study 3</a><a class="btn" href="#cs4">Case study 4</a><a class="btn ghost" href="#loop">The hybrid loop</a><a class="btn ghost" href="#explore">Explorers</a><a class="btn ghost" href="#notebooks">Notebooks</a>
  <a class="btn ghost" href="quiz.html">Quiz</a></div>
 </div></header>'''
     howto = ('<div class="howto"><strong>How to use this page.</strong> Start with the checklist and the side-by-side table, then read one case study at a time: '
@@ -693,7 +849,7 @@ def build():
              'interactive flowchart (click a box, or press <b>Next ▶</b>), shows the speaker\'s figures (click to enlarge) and ends with the honest result, '
              'its limitations and what would change the verdict. <b>Part C</b> lets you explore the real numbers; the <b>notebooks</b> re-run each study in '
              'Google Colab. Key terms are given in English and Hindi.</div>')
-    body = (f'{hero}<div class="wrap">{STYLE}{howto}{glance()}{part_intro()}{part_compare()}{part_cs1()}{part_cs2()}{part_cs3()}'
+    body = (f'{hero}<div class="wrap">{STYLE}{howto}{glance()}{part_intro()}{part_compare()}{part_loop()}{part_cs1()}{part_cs2()}{part_cs3()}{part_cs4()}'
             f'{part_explore()}{part_notebooks()}{part_downloads()}</div>')
     head_css = (f'<link rel="stylesheet" href="{KATEX}katex.min.css">'
                 '<style>.hi-sub{font-size:20px;margin-top:4px}.hi-sub .hi{color:#E6DDF5}</style>')
@@ -704,8 +860,8 @@ def build():
                '.forEach(function(el){renderMathInElement(el,{delimiters:[{left:"\\\\[",right:"\\\\]",display:true},{left:"\\\\(",right:"\\\\)",display:false}],'
                'throwOnError:false});});});</script>\n')
     out = page_shell(f"Case studies · {META['title']} · GHRCE VAANI · Avyagraha",
-                     "Three honest quantum-vs-classical head-to-heads on agriculture and climate data: quantum reservoir forecasting of Vidarbha ET0 and El Niño, "
-                     "an entangled quantum-sensor network for groundwater, and a quantum CNN on crop images.",
+                     "Four honest quantum-vs-classical head-to-heads on agriculture and climate data: quantum reservoir forecasting of Vidarbha ET0 and El Niño, "
+                     "an entangled quantum-sensor network for groundwater, a quantum CNN on crop images and on potato leaf-disease field photos.",
                      side_nav(), head_css + body, "", scripts)
     left = re.findall(r"\[\[[\w.]+\]\]", out)
     assert not left, left
@@ -714,6 +870,7 @@ def build():
 
 
 V_TASKS = []
+V_TASKS4 = []
 
 if __name__ == "__main__":
     build()

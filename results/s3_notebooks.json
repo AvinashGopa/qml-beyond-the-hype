@@ -30,5 +30,13 @@
   "cells_with_output": 16,
   "errors": 0,
   "executed_here": false
+ },
+ "CS4_QCNN_vs_CNN_Potato_Disease": {
+  "instructor_bytes": 3441198,
+  "student_bytes": 94118,
+  "code_cells": 18,
+  "cells_with_output": 18,
+  "errors": 0,
+  "executed_here": false
  }
 }

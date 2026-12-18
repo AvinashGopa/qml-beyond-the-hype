@@ -1,0 +1,34 @@
+PennyLane 0.45.1
+
+plans that obey every rule: 6 of 64
+
+6 Z terms + 9 ZZ terms, offset 1.45; largest QUBO-vs-Ising difference over 64 plans: 1.1e-13
+best plan: Cotton | Tur  energy -96.0  -> <H_C> at the optimum = -2.41
+
+random guessing: P_best = 1/64 = 0.016, P_feasible = 6/64 = 0.094;  lowest possible cost = -2.41
+
+8 most frequent bit-strings in 4096 shots (p = 3):
+  010001  Cotton | Tur             557   obeys the rules
+  001010  Tur | Cotton             544   obeys the rules
+  100100  Soybean | Soybean        498   obeys the rules
+  001100  Tur | Soybean            479   obeys the rules
+  100001  Soybean | Tur            460   obeys the rules
+  001001  Tur | Tur                408   obeys the rules
+  010010  Cotton | Cotton          228   breaks a rule
+  010100  Cotton | Soybean         161   breaks a rule
+best rule-abiding plan among the samples: Cotton | Tur   profit Rs 96.0 thousand
+
+qubits: 4   Pauli terms: 15   Hartree-Fock bit-string: [1 1 0 0]
+
+start cost -1.11668  ->  final cost -1.13727  after 40 steps
+Hartree-Fock -1.116684 Ha   VQE -1.137270 Ha (theta = 0.226)   exact -1.137270 Ha
+VQE error 0.0000 mHa (chemical accuracy = 1.6 mHa); correlation energy -20.59 mHa
+
+VQC (25 parameters) test accuracy 0.900   logistic regression (5 parameters) 0.900   [16 s]
+
+Soybean+Cotton+Tur | Cotton+Tur -156.0 obeys the rules: False
+
+start cost -0.78379  ->  final cost -0.94864  after 60 steps
+correlation -164.8 mHa, VQE error 0.0001 mHa
+
+9600 shots;  check SE = 0.01

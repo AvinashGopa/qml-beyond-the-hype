@@ -118,5 +118,29 @@
   "answer": 2,
   "level": "practical",
   "explain": "The checklist asks for several seeds or splits with mean ± SD, statistical tests, ablations, honest cost and released code and data."
+ },
+ {
+  "q": "In Case study 4 (potato leaf disease photos), what was found in the published dataset before any model was trained?",
+  "options": [
+   "Nothing: it was used as downloaded",
+   "Half of the photos were blank",
+   "All late blight photos were mislabelled",
+   "12 files were copies of 6 photos filed in two different classes, and 49 photos appeared twice in the same class"
+  ],
+  "answer": 3,
+  "level": "practical",
+  "explain": "Duplicates let a copy of a test photo sit in the training set and make every model look better; they were removed and near-copies kept on one side of each split."
+ },
+ {
+  "q": "On all seven potato-disease classes, how did seven voting quantum CNNs compare with a fine-tuned classical EfficientNet-B0?",
+  "options": [
+   "The QCNN won by 5 points",
+   "36.7 % against 87.9 % balanced accuracy",
+   "They tied",
+   "The QCNN could not be trained"
+  ],
+  "answer": 1,
+  "level": "concept",
+  "explain": "The QCNN sees only 8 numbers per photo; the classical network sees the whole photo. Even logistic regression on the same 8 numbers scored 49.3 %."
  }
 ]

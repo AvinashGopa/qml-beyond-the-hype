@@ -531,6 +531,7 @@ exponential gains people often imagine, and a fault-tolerant machine's slower cl
 def score_rows():
     k = K
     hb, cs3 = k["hb"], k["cs3"]
+    c4 = __import__("json").load(open(Path(__file__).resolve().parents[1] / "results" / "s3_keys.json"))["cs4"]
     vw = k["cs1_vqr_wins"]
     vtxt = " and ".join(f"{w['task'].replace('_h', ' ').replace('Akola', 'Akola')}-day lead +{w['gain']:.2f} %" for w in vw)
     R = [
@@ -577,8 +578,19 @@ def score_rows():
         ("lose", "Case study 3", "QCNN vs logistic regression with 9 weights", "Real images, simulator",
          f"Logistic regression on the same 8 PCA numbers beats the QCNN on <b>{k['cs3_lr_beats']} of {k['cs3_n_tasks']}</b> tasks; an ordinary CNN on full images wins on all {k['cs3_small_beats']}.",
          "The simplest baseline is the one most often left out of published comparisons.", "cases.html#cs3"),
+        ("win", "Case study 4", "QCNN vs a 26-weight CNN on potato field photos", "Real field photos (Mendeley, Shabrina et al. 2024), simulator",
+         f"QCNN better on <b>{c4['beats26']} of {len(c4['two'])}</b> two-class tasks ({c4['sig26']} significant), by up to {c4['gain26_max']:.1f} points of balanced accuracy.",
+         f"Reliability again: {c4['stuck26']} of {c4['runs']} tiny-CNN runs got stuck guessing one class; no QCNN run did.", "cases.html#cs4"),
+        ("tie", "Case study 4", "QCNN vs a 44-weight CNN on potato photos", "Real field photos, simulator",
+         f"No significant difference on any of {len(c4['two'])} tasks; the largest gap, {c4['lbf44_diff']:.1f} points, has p = {c4['lbf44_p']:.2f}.",
+         f"The slightly larger CNN still got stuck in {c4['stuck44']} of {c4['runs']} runs.", "cases.html#cs4"),
+        ("lose", "Case study 4", "QCNN vs logistic regression and an ordinary CNN, potato photos", "Real field photos, simulator",
+         f"Logistic regression on the same 8 numbers beats the QCNN on <b>{c4['lr_beats']} of {len(c4['two'])}</b> tasks (p &le; {c4['lr_p_max']:.3f}). "
+         f"All 7 classes: QCNN <b>{c4['s_q']:.1f} %</b>, logistic regression {c4['s_lr']:.1f} %, fine-tuned EfficientNet <b>{c4['s_ft']:.1f} %</b> balanced accuracy.",
+         f"The dataset itself had {c4['cleaning']['conflicting_label_copies']} photos filed under two labels; cleaning came before any model.", "cases.html#cs4"),
     ]
     mean = lambda key: sum(v[key] for v in cs3.values()) / len(cs3)
+    m4 = lambda key: sum(v[key] for v in c4["two"].values()) / len(c4["two"])
     chart = [
         {"label": "Hands-on B · VQC vs random forest", "short": "HB · VQC vs RF", "q": 100 * hb["VQC (4 qubits, 2 layers)"], "c": 100 * hb["Random forest"], "qname": "VQC", "cname": "Random forest", "v": "lose"},
         {"label": "Case study 2A · sensors, 16 qubits, 64 shots", "short": "CS2A · sensors", "q": 100 * k["cs2_16_64"][0], "c": 100 * k["cs2_16_64"][1], "qname": "Quantum (trained)", "cname": "Best of 7 classical", "v": "win"},
@@ -586,6 +598,9 @@ def score_rows():
         {"label": "Case study 3 · QCNN vs CNN-26 (6-task mean)", "short": "CS3 · vs CNN-26", "q": mean("QCNN-SU4"), "c": mean("CNN-26 paper"), "qname": "QCNN", "cname": "CNN-26", "v": "win"},
         {"label": "Case study 3 · QCNN vs CNN-44 (6-task mean)", "short": "CS3 · vs CNN-44", "q": mean("QCNN-SU4"), "c": mean("CNN-44 paper"), "qname": "QCNN", "cname": "CNN-44", "v": "tie"},
         {"label": "Case study 3 · QCNN vs logistic regr. (6-task mean)", "short": "CS3 · vs log. regr.", "q": mean("QCNN-SU4"), "c": mean("LogReg"), "qname": "QCNN", "cname": "Logistic regression", "v": "lose"},
+        {"label": "Case study 4 · QCNN vs CNN-26 (6-task mean)", "short": "CS4 · vs CNN-26", "q": m4("q"), "c": m4("c26"), "qname": "QCNN", "cname": "CNN-26", "v": "win"},
+        {"label": "Case study 4 · QCNN vs CNN-44 (6-task mean)", "short": "CS4 · vs CNN-44", "q": m4("q"), "c": m4("c44"), "qname": "QCNN", "cname": "CNN-44", "v": "tie"},
+        {"label": "Case study 4 · QCNN vs logistic regr. (6-task mean)", "short": "CS4 · vs log. regr.", "q": m4("q"), "c": m4("lr"), "qname": "QCNN", "cname": "Logistic regression", "v": "lose"},
     ]
     return R, chart
 
@@ -599,7 +614,7 @@ def ch8():
                   f'<td>{num}</td><td>{note}</td></tr>' for v, who, what, lab, num, note, link in R)
     K["_score"] = {"n_rows": len(R), "chart": chart, "counts": nv}
     plain = f'''
-<p>The speaker did not stop at reading papers. Over the workshop's three hands-on sessions and three case studies the same question was put to quantum models on
+<p>The speaker did not stop at reading papers. Over the workshop's three hands-on sessions and four case studies the same question was put to quantum models on
 farm and climate problems, with tuned classical baselines, repeated runs and statistical tests. Here is every comparison, including the ones that went badly for
 quantum. Out of {len(R)} head-to-head comparisons: <b>{nv['win']} quantum wins, {nv['tie']} ties and {nv['lose']} losses</b>.</p>
 <ul><li><b>Where quantum lost</b>: on ordinary data, against the best classical models. The rice/jute VQC ({f(k['hb']['VQC (4 qubits, 2 layers)'])} vs {f(k['hb']['Random forest'])} for a
@@ -676,7 +691,7 @@ EVENTS = [
     ("qml", 2022, "Advantage in learning from experiments", "Huang et al. (Science 376:1182): exponentially fewer experiments when quantum data is kept quantum; shown on hardware.", "#ch6"),
     ("qml", 2024, "Benchmarking quantum classifiers", "Bowles, Ahmed and Schuld: on 160 datasets, out-of-the-box classical models beat 12 popular quantum classifiers.", "#ch6"),
     ("qml", 2025, "Trainable often means simulable", "Cerezo et al. (Nat. Commun. 16:7907): circuits provably free of barren plateaus can often be simulated classically.", "#ch6"),
-    ("qml", 2026, "This workshop: our own scoreboard", "Three hands-on sessions and three case studies, every result reported: wins, ties and losses.", "#ch8"),
+    ("qml", 2026, "This workshop: our own scoreboard", "Three hands-on sessions and four case studies, every result reported: wins, ties and losses.", "#ch8"),
     ("pol", 2023, "National Quantum Mission", "Approved 19 April 2023: Rs 6003.65 crore, 2023–24 to 2030–31, four thematic hubs.", "#ch4"),
     ("pol", 2024, "Post-quantum cryptography standards", "NIST publishes FIPS 203, 204 and 205 (August 2024).", "#ch3"),
     ("pol", 2025, "Year of Quantum; QpiAI-Indus", "The UN's International Year of Quantum Science and Technology; QpiAI unveils the 25-qubit QpiAI-Indus in Bengaluru (April).", "#ch4"),

@@ -29,19 +29,20 @@ PAGES = [
      "Three hands-ons in Google Colab: crop-to-plot allocation with QAOA (Qiskit, 6 qubits), a rice-vs-jute variational "
      "classifier and quantum kernel (PennyLane, 4 qubits), and the quantum chemistry of nitrogen fertiliser with VQE "
      "(H<sub>2</sub>, the N≡N bond, and why FeMoco must wait for fault tolerance)."),
-    ("s3", "cases.html", "Case studies", "Beyond the hype, tested: three honest head-to-heads",
+    ("s3", "cases.html", "Case studies", "Beyond the hype, tested: four honest head-to-heads",
      "केस अध्ययन: प्रचार की कसौटी",
      "Quantum reservoir computing against ten models for Vidarbha evapotranspiration and ENSO; where quantum ML does win "
      "(an entangled quantum-sensor network, simulated) and a published satellite-image claim that did not reproduce; and a "
      "quantum convolutional network (QCNN) on crop and bean-disease images, which partly wins: it beats an equally small CNN on 5 of 6 tasks "
-     "because it always trains, but loses to logistic regression and an ordinary CNN."),
+     "because it always trains, but loses to logistic regression and an ordinary CNN; and the same QCNN on potato field photos (Mendeley), "
+     "with the same honest result. Plus theory notes on the hybrid loop, QUBO, QAOA, VQE and VQC."),
 ]
 
 PLAN = [
     ("14:00–14:20", "The story", "Why quantum, why quantum machine learning, what impact (क्वांटम क्यों)", "story.html"),
     ("14:20–14:40", "Session 1 · Building blocks", "Qubit, measurement as sampling, interference, entanglement, encoding, variational circuits", "basics.html"),
     ("14:40–15:00", "Session 2 · QML in practice", "QAOA crop allocation, VQC rice vs jute, VQE fertiliser chemistry: what each found", "handson.html"),
-    ("15:00–15:20", "Case studies", "Reservoir computing for ET0 and ENSO; where QML wins; QCNN on crop images", "cases.html"),
+    ("15:00–15:20", "Case studies", "Reservoir computing for ET0 and ENSO; where QML wins; QCNN on crop and potato-disease images", "cases.html"),
     ("15:20–15:30", "Take-home and quiz", "Five messages, research questions, questions from the floor", "quiz.html"),
 ]
 
@@ -99,7 +100,7 @@ def build():
         if not nbs:
             for f in sorted((ROOT / "notebooks").glob("*_STUDENT.ipynb")):
                 stem = f.name[:-len("_STUDENT.ipynb")]
-                if (key == "s2" and stem[:3] in ("HA_", "HB_", "HC_")) or (key == "s3" and stem.startswith("CS")):
+                if (key == "s2" and stem[:3] in ("HA_", "HB_", "HC_")) or (key == "s3" and (stem.startswith("CS") or stem.startswith("Notes_"))):
                     nbs[stem] = {"title": stem.replace("_", " "), "file": stem}
         n_nb = len(nbs)
         cards.append(f'''<div class="card"><div class="kicker" style="color:#C0632B">{kicker}</div><h3>{html.escape(title)}</h3>
@@ -148,7 +149,7 @@ Each answer is marked at once and explained.</p><p style="flex:0"><a class="btn"
  nitrogen fertiliser could be made more cheaply, and whether the monsoon will fail. Each of them maps onto a problem that classical
  computers find hard: optimisation, chemistry and learning from data. This session tells the story of why quantum computers were
  imagined, why machine learning met them, and what their impact is. It then tests that story honestly on agricultural and climate
- problems, with interactive visuals, code that runs in your browser or in Google Colab, three case studies and a quiz.</p>
+ problems, with interactive visuals, code that runs in your browser or in Google Colab, four case studies, theory notes and a quiz.</p>
  <div class="person">{S.AUTHOR}<small>Founder &amp; CEO, {S.FIRM} · <a href="{S.SITE}" target="_blank" rel="noopener">www.aviqlabs.com</a></small></div>
  <div class="cta"><a class="btn" href="story.html">Start with the story</a><a class="btn" href="basics.html">Session 1 · Building blocks</a>
  <a class="btn" href="handson.html">Session 2 · QML in practice</a><a class="btn ghost" href="cases.html">Case studies</a>
@@ -177,7 +178,8 @@ it with tuned classical baselines, repeated runs and honest statistics, includin
 <table class="plain wide"><thead><tr><th>Part</th><th>Notebook</th><th>Open in Colab</th></tr></thead><tbody>{"".join(rows)}</tbody></table>
 <p>The participant copy has the exercises blank; the copy with solutions has them filled in and its outputs saved. The notebooks read
 their data from public sources or from this course's GitHub repository, so nothing needs uploading. Notebooks that use Qiskit or
-PennyLane install them in their first cell (about a minute in Colab). Everything runs on the free Colab CPU runtime.</p></section>
+PennyLane install them in their first cell (about a minute in Colab). Everything runs on the free Colab CPU runtime, except the large reference networks of Case study 4, which want a GPU runtime (Runtime → Change runtime type).</p>
+<div class="box key"><div class="box-title">Theory notes · सिद्धांत नोट्स</div><b>The hybrid loop of a variational quantum model: QUBO, QAOA, VQE and VQC</b> (16 pages): one loop of five boxes, the maths of each method, the hands-on numbers, and how every case study maps onto the loop. <a href="assets/notes_Variational_Quantum_Models.pdf">PDF</a> · <a href="assets/notes_Variational_Quantum_Models.docx">Word</a> · <a href="cases.html#loop">summary on the case-studies page</a>. Its companion notebook is the <i>Notes Hybrid Loop</i> row above.</div></section>
 <section class="part" id="glossary"><div class="part-head"><span class="tag">VAANI</span><h1>Glossary · शब्दावली</h1></div>
 <p>The key words of the session in English and Hindi, as used on the slides and throughout this site.</p>
 <table class="plain wide gloss"><thead><tr><th>English</th><th>{HI.format("हिन्दी")}</th><th>One-line meaning</th></tr></thead><tbody>{gloss}</tbody></table></section>
@@ -195,6 +197,7 @@ PennyLane install them in their first cell (about a minute in Colab). Everything
 <tr><td><b>Weather and climate</b></td><td>Daily NASA POWER weather for Vidarbha (to compute reference evapotranspiration) and the NOAA Niño-3.4 index.</td><td>Case study 1</td></tr>
 <tr><td><b>Quantum sensor data</b></td><td><b>Simulated</b>: an entangled network of quantum gravimeters over a field with a hidden aquifer. No such network exists yet.</td><td>Case study 2, Part A</td></tr>
 <tr><td><b>Images</b></td><td>EuroSAT Sentinel-2 land-cover patches (Helber et al. 2019) and the Makerere beans leaf-disease images.</td><td>Case studies 2 (Part B) and 3</td></tr>
+<tr><td><b>Potato field photos</b></td><td>Public Mendeley Data set of potato leaf photos taken in farmers' fields in Indonesia, seven classes (Shabrina et al. 2024). We removed 12 copies filed under two different labels and 49 same-class copies before any split.</td><td>Case study 4</td></tr>
 </tbody></table></section>
 <section class="part" id="about"><div class="part-head"><span class="tag">Avyagraha</span><h1>About Avyagraha</h1></div>
 <div class="grid2"><div>
@@ -206,7 +209,7 @@ dashboards, decision-support systems and AI assistants, and runs hands-on traini
 </section>
 </div>'''
     out = page_shell("Beyond the Hype: Quantum Machine Learning for Agriculture and Climate Science · GHRCE VAANI · Avyagraha",
-                     "Why quantum, why quantum machine learning, and what impact: a story-led course with interactive visuals, in-browser notebooks, Colab hands-ons, three honest case studies and a quiz.",
+                     "Why quantum, why quantum machine learning, and what impact: a story-led course with interactive visuals, in-browser notebooks, Colab hands-ons, four honest case studies, theory notes and a quiz.",
                      side, body)
     (DOCS / "index.html").write_text(out, encoding="utf-8")
     print(f"docs/index.html written ({len(gas)} graphical abstracts, {len(rows)} notebooks)")

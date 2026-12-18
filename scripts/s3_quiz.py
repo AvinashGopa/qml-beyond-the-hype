@@ -1,10 +1,10 @@
-"""Case studies page (s3): 10 quiz questions -> results/s3_quiz.json (numbers read from results/s3_keys.json)."""
+"""Case studies page (s3): 12 quiz questions -> results/s3_quiz.json (numbers read from results/s3_keys.json)."""
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 K = json.loads((ROOT / "results" / "s3_keys.json").read_text(encoding="utf-8"))
-k1, k2, k3 = K["cs1"], K["cs2"], K["cs3"]
+k1, k2, k3, k4 = K["cs1"], K["cs2"], K["cs3"], K["cs4"]
 
 QUIZ = [
     dict(q="In Case study 1 (Vidarbha ET<sub>0</sub> and Niño-3.4), on how many of the 21 forecasting tasks was the quantum reservoir computer the most accurate model?",
@@ -46,11 +46,19 @@ QUIZ = [
          options=["Compare with tuned classical baselines on the same features", "Report the shot budget and whether results are simulation or hardware",
                   "Release code and data", "Report only the best seed to keep the paper short"], answer=3, level="practical",
          explain="The checklist asks for several seeds or splits with mean ± SD, statistical tests, ablations, honest cost and released code and data."),
+    dict(q="In Case study 4 (potato leaf disease photos), what was found in the published dataset before any model was trained?",
+         options=["Nothing: it was used as downloaded", f"{k4['cleaning']['conflicting_label_copies']} files were copies of 6 photos filed in two different classes, and {k4['cleaning']['same_class_copies']} photos appeared twice in the same class",
+                  "Half of the photos were blank", "All late blight photos were mislabelled"], answer=1, level="practical",
+         explain="Duplicates let a copy of a test photo sit in the training set and make every model look better; they were removed and near-copies kept on one side of each split."),
+    dict(q="On all seven potato-disease classes, how did seven voting quantum CNNs compare with a fine-tuned classical EfficientNet-B0?",
+         options=[f"{k4['s_q']} % against {k4['s_ft']} % balanced accuracy", "The QCNN won by 5 points", "They tied", "The QCNN could not be trained"],
+         answer=0, level="concept",
+         explain=f"The QCNN sees only 8 numbers per photo; the classical network sees the whole photo. Even logistic regression on the same 8 numbers scored {k4['s_lr']} %."),
 ]
 
 
 # move the correct option to a chosen position so that answers are spread over a-d
-TARGET = [0, 1, 2, 0, 3, 2, 0, 1, 3, 2]
+TARGET = [0, 1, 2, 0, 3, 2, 0, 1, 3, 2, 3, 1]
 for q, t in zip(QUIZ, TARGET):
     right = q["options"].pop(q["answer"])
     q["options"].insert(t, right)
@@ -58,7 +66,7 @@ for q, t in zip(QUIZ, TARGET):
 
 
 def main():
-    assert len(QUIZ) == 10 and all(len(q["options"]) == 4 for q in QUIZ)
+    assert len(QUIZ) == 12 and all(len(q["options"]) == 4 for q in QUIZ)
     (ROOT / "results" / "s3_quiz.json").write_text(json.dumps(QUIZ, indent=1, ensure_ascii=False), encoding="utf-8")
     print("results/s3_quiz.json:", len(QUIZ), "questions; answer positions", [q["answer"] for q in QUIZ])
 

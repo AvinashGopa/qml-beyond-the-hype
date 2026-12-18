@@ -2,7 +2,7 @@
 
     python scripts/s3_export.py
 
-Reads (read-only) the three case-study folders in $Q and writes
+Reads (read-only) the four case-study folders in $Q and writes
   docs/assets/s3_data.js     window.S3_DATA for the Part C explorers
   results/s3_keys.json       every number quoted in the page text (scripts/s3_page.py reads it)
 Nothing here is typed by hand: each number is read or recomputed from the result files, and checked
@@ -20,6 +20,7 @@ Q = ROOT.parent
 CS1 = Q / "CS_Quantum_Reservoir_Vidarbha"
 CS2 = Q / "CS2_Where_QML_Wins"
 CS3 = Q / "CS3_QCNN_Crop_Images"
+CS4 = Q / "CS4_QCNN_Potato_Disease"
 OUT_JS = ROOT / "docs" / "assets" / "s3_data.js"
 OUT_KEYS = ROOT / "results" / "s3_keys.json"
 
@@ -235,11 +236,66 @@ def cs3():
     return k, data
 
 
+def cs4():
+    """Case study 4: QCNN vs CNN on potato leaf-disease field photos (Shabrina et al. 2024, Mendeley ptz377bwb8)."""
+    R = CS4 / "notebook" / "results"
+    S = json.loads((R / "summary.json").read_text())
+    P1 = pd.read_csv(R / "P1_paired.csv")
+    T1 = pd.read_csv(R / "P1_two_class.csv")
+    L = pd.read_csv(R / "P1_long.csv")
+    P2 = pd.read_csv(R / "P2_paired.csv")
+    P3 = pd.read_csv(R / "P3_paired.csv")
+    tasks = list(S["two_class"].keys())
+    k = {"tasks": tasks, "cleaning": S["cleaning"]}
+    cols = {"q": "QCNN-SU4 EffNet8", "qpix": "QCNN-SU4 pixels", "c26": "CNN-26 paper EffNet8", "c44": "CNN-44 fixed EffNet8",
+            "lr": "LogReg EffNet8", "probe": "LinearProbe 1280", "big": "SmallCNN"}
+    k["two"] = {t: {key: S["two_class"][t][c][0] for key, c in cols.items()} for t in tasks}
+    k["two_sd"] = {t: {key: S["two_class"][t][c][1] for key, c in cols.items()} for t in tasks}
+    d = P1[P1.features == "deep8"]
+    v26 = d[d.rival == "CNN-26 (paper)"]
+    v44 = d[d.rival == "CNN-44 (fixed)"]
+    vlr = d[d.rival.str.startswith("LogReg")]
+    k["beats26"] = int((v26["diff"] > 0).sum())
+    k["sig26"] = int(((v26.p_holm < 0.05) & (v26["diff"] > 0)).sum())
+    k["sig44"] = int(((v44.p_holm < 0.05) & (v44["diff"] > 0)).sum())
+    k["lr_beats"] = int((vlr["diff"] < 0).sum())
+    k["lr_p_max"] = float(vlr.p_holm.max())
+    k["gain26_max"] = round(float(v26["diff"].max()), 1)
+    lbf = v44[v44.task.str.startswith("Late blight vs fungal")].iloc[0]
+    k["lbf44_diff"], k["lbf44_p"] = round(float(lbf["diff"]), 1), float(lbf.p_holm)
+    dd = T1[T1.features == "deep8"].groupby("model_").collapsed.sum()
+    k["stuck26"], k["stuck44"], k["stuckq"] = int(dd["CNN-26 (fixed)"]), int(dd["CNN-44 (fixed)"]), int(dd["QCNN-SU4 (paper)"])
+    k["runs"] = int(T1[(T1.features == "deep8") & (T1.model_ == "QCNN-SU4 (paper)")]["count"].sum())
+    k["pix_min"] = min(S["two_class"][t]["QCNN-SU4 pixels"][0] for t in tasks)
+    k["pix_max"] = max(S["two_class"][t]["QCNN-SU4 pixels"][0] for t in tasks)
+    lq = L[L.rival == "CNN-44"].set_index("task")
+    k["long_q"] = {t: float(lq.loc[t, "qcnn"]) for t in tasks}
+    k["long_c44"] = {t: float(lq.loc[t, "rival_mean"]) for t in tasks}
+    sc = S["seven_class"]
+    k["seven"] = {m: v for m, v in sc.items()}
+    k["s_q"], k["s_qpix"], k["s_q16"] = sc["QCNN-SU4 x7 [deep8]"]["bacc"], sc["QCNN-SU4 x7 [pix8]"]["bacc"], sc["QCNN-SU4 x7 [deep16]"]["bacc"]
+    k["s_c331"], k["s_lr"], k["s_probe"] = sc["CNN-331 [deep8]"]["bacc"], sc["LogReg [deep8]"]["bacc"], sc["LinearProbe [EffNet 1280]"]["bacc"]
+    k["s_small"], k["s_ft"], k["s_ft_acc"] = sc["SmallCNN [RGB 128x128]"]["bacc"], sc["EffNetB0-finetuned [RGB 224x224]"]["bacc"], sc["EffNetB0-finetuned [RGB 224x224]"]["acc"]
+    k["s_c51"] = sc["CNN-51 [deep8]"]["bacc"]
+    p2 = P2[P2.features == "deep8"].set_index("rival")
+    k["s_vs51_p"], k["s_vs_lr_p"] = float(p2.loc["CNN-51", "p"]), float(p2.loc["LogReg", "p"])
+    lbf3 = P3[P3.task.str.startswith("Late blight vs fungal") & (P3.rival == "CNN-44")]
+    k["p3_lbf_all_ahead"] = bool((lbf3["diff"] > 0).all())
+    k["p3_lr_all_ahead"] = bool((P3[P3.rival == "LogReg"]["diff"] < 0).all())
+    k["paper_acc"] = 73.6        # Shabrina et al. (2024), EfficientNetV2B3, single 90/10 split of the uncleaned data (published value)
+    assert k["cleaning"]["kept"] == 3015 and k["beats26"] == 6 and k["sig26"] == 3 and k["lr_beats"] == 6 and k["sig44"] == 0
+    assert (k["stuck26"], k["stuck44"], k["stuckq"], k["runs"]) == (16, 7, 0, 60)
+    assert (k["s_q"], k["s_c331"], k["s_lr"], k["s_probe"], k["s_small"], k["s_ft"]) == (36.7, 41.8, 49.3, 75.8, 71.4, 87.9)
+    assert k["two"]["Healthy vs late blight"]["q"] == 84.9 and k["p3_lbf_all_ahead"] and k["p3_lr_all_ahead"]
+    return k, {}
+
+
 def export():
     k1, d1 = cs1()
     k2, d2 = cs2()
     k3, d3 = cs3()
-    keys = {"cs1": k1, "cs2": k2, "cs3": k3}
+    k4, _ = cs4()
+    keys = {"cs1": k1, "cs2": k2, "cs3": k3, "cs4": k4}
     OUT_KEYS.parent.mkdir(exist_ok=True)
     OUT_KEYS.write_text(json.dumps(keys, indent=1, ensure_ascii=False, default=float), encoding="utf-8")
     js = "/* Case studies page: data for the Part C explorers, written by scripts/s3_export.py from the speaker's result files. */\n"

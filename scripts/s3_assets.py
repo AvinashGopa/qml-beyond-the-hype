@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 Q = ROOT.parent
 FIG = ROOT / "docs" / "assets" / "fig"
 C1, C2, C3 = Q / "CS_Quantum_Reservoir_Vidarbha", Q / "CS2_Where_QML_Wins", Q / "CS3_QCNN_Crop_Images"
+C4, NOTES = Q / "CS4_QCNN_Potato_Disease", Q / "Notes_QUBO_QAOA_VQE_VQC"
 FIGS = {
     "s3_cs1_schematic": C1 / "figures/Fig1_QRC_schematic.png",
     "s3_cs1_data": C1 / "figures/slides/Fig2_data_splits.png",
@@ -40,6 +41,13 @@ FIGS = {
     "s3_cs3_main": C3 / "notebook/figures/F3_crop_main.png",
     "s3_cs3_few": C3 / "notebook/figures/F4_few_labels.png",
     "s3_cs3_long": C3 / "figures/slides/S3_long_training.png",
+    "s3_cs4_photos": C4 / "notebook/figures/F1_photos.png",
+    "s3_cs4_conflict": C4 / "notebook/figures/F2_conflicting_labels.png",
+    "s3_cs4_two": C4 / "notebook/figures/F3_two_class.png",
+    "s3_cs4_seven": C4 / "notebook/figures/F4_seven_class.png",
+    "s3_cs4_confusion": C4 / "notebook/figures/F5_confusion_finetuned.png",
+    "s3_cs4_few": C4 / "notebook/figures/F6_few_labels.png",
+    "s3_loop": NOTES / "figures/fig_hybrid_loop.png",
 }
 PDFS = {
     "s3_CS1_Quantum_Reservoir_slides.pdf": C1 / "slides/CS_QRC_CaseStudy.pdf",
@@ -47,6 +55,10 @@ PDFS = {
     "s3_CS2_Presenter_Guide.pdf": C2 / "guide/CS2_Presenter_Guide.pdf",
     "s3_CS3_QCNN_Crop_Images_slides.pdf": C3 / "slides/CS3_QCNN_Crop_Images.pdf",
     "s3_CS3_QCNN_Crop_Images_Report.pdf": C3 / "report/CS3_QCNN_Crop_Images_Report.pdf",
+    "s3_CS4_QCNN_Potato_Disease_slides.pdf": C4 / "slides/CS4_QCNN_Potato_Disease.pdf",
+    "s3_CS4_QCNN_Potato_Disease_Report.pdf": C4 / "report/CS4_QCNN_Potato_Disease_Report.pdf",
+    "notes_Variational_Quantum_Models.pdf": NOTES / "Notes_QUBO_QAOA_VQE_VQC.pdf",
+    "notes_Variational_Quantum_Models.docx": NOTES / "Notes_QUBO_QAOA_VQE_VQC.docx",
 }
 
 

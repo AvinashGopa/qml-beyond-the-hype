@@ -46,7 +46,7 @@ def numbers():
         s_q=float(a16["Quantum (trained)"]), s_c=float(a16["Best classical"]), s_n=len(rows), s_wins=n33,
         pb_qnn=PB["QNN-paper50"]["final_mean"], pb_cnn=PB["CNNv1-paperSGD"]["final_mean"], pb_adam=PB["CNNv1-Adam50"]["final_mean"],
         pb_strong=PB["CNN-strong"]["final_mean"],
-        c3=C3, bp=L["barren_plateau_var"], mem=L["statevector_bytes"],
+        c3=C3, c4=json.load(open(ROOT / "results" / "s3_keys.json"))["cs4"], bp=L["barren_plateau_var"], mem=L["statevector_bytes"],
     )
 
 
@@ -64,12 +64,15 @@ def scoreboard(N):
     lr = [c3[t]["LogReg"] for t in tasks]
     n_beat26 = sum(a > b for a, b in zip(q, c26))
     n_lr = sum(b > a for a, b in zip(q, lr))
+    c4 = N["c4"]; c4t = c4["two"]["Healthy vs late blight"]
     rows = [  # label, quantum, classical, qlabel, clabel, verdict, metric unit
         ("Hands-on B · rice vs jute (VQC)", 100 * N["vqc"], 100 * N["rf"], "VQC 4 qubits", "random forest", "loses", "accuracy %"),
         ("Hands-on B · rice vs jute (quantum kernel)", 100 * N["qk"], 100 * N["rf"], "quantum-kernel SVM", "random forest", "loses", "accuracy %"),
         ("Case 2B · EuroSAT replica (paper claimed 92%)", 100 * N["pb_qnn"], 100 * N["pb_adam"], "hybrid QNN", "same CNN, Adam", "loses", "accuracy %"),
         ("Case 3 · QCNN vs tiny CNN, bean spot vs rust", c3[tasks[-1]]["QCNN-SU4"], c3[tasks[-1]]["CNN-26 paper"], "QCNN 51 params", "CNN 26 params", "wins", "accuracy %"),
         ("Case 3 · QCNN vs logistic regression, same task", c3[tasks[-1]]["QCNN-SU4"], c3[tasks[-1]]["LogReg"], "QCNN", "logistic regression", "loses", "accuracy %"),
+        ("Case 4 · potato photos, healthy vs late blight", c4t["q"], c4t["c26"], "QCNN 51 params", "CNN 26 params", "wins", "balanced accuracy %"),
+        ("Case 4 · QCNN vs logistic regression, same task", c4t["q"], c4t["lr"], "QCNN", "logistic regression", "loses", "balanced accuracy %"),
         ("Case 2A · entangled gravimeters, 16 qubits, 64 shots", 100 * N["s_q"], 100 * N["s_c"], "trained quantum network", "best of 7 classical", "wins", "accuracy %"),
     ]
     fig, ax = plt.subplots(figsize=(10.4, 6.8))
@@ -89,7 +92,7 @@ def scoreboard(N):
     body = f"""
 <div style="display:grid;grid-template-columns:1.62fr 1fr;gap:20px;flex:1;min-height:0">
  <div class="panel"><div class="ph"><span class="num">1</span><span class="pt">Head-to-head accuracy: quantum model vs its classical comparison</span></div>{chart}
- <p class="small">Green diamond: quantum ahead. Red diamond: quantum behind. Means over repeated splits or seeds, as reported in each notebook.</p></div>
+ <p class="small">Green diamond: quantum ahead. Red diamond: quantum behind. Means over repeated splits or seeds; Case 4 rows show balanced accuracy.</p></div>
  <div style="display:flex;flex-direction:column;gap:14px">
   <div class="panel"><div class="ph"><span class="num">2</span><span class="pt">Optimisation and chemistry: it works, at toy size</span></div>
    <p><b>QAOA crop allocation</b> (6 qubits, depth 3): a rule-abiding plan in <b>{pct(N['qaoa_feas'], 0)}</b> of shots (random {pct(N['qaoa_rand_feas'], 0)});
@@ -102,12 +105,12 @@ def scoreboard(N):
    rank {N['vqr_rank']}. Leader: <b>{'random forest' if N['top'] == 'RF' else N['top']}</b>.</p></div>
   <div class="panel"><div class="ph"><span class="num">4</span><span class="pt">The pattern</span></div>
    <p>On <b>classical farm and climate data</b>, a tuned classical model wins or ties. The QCNN beat the tiny CNN on {n_beat26} of 6 crop tasks,
-   yet a 9-parameter logistic regression beat it on {n_lr} of 6. The clear win came from <b>quantum data</b>: the simulated entangled sensor
+   yet a 9-parameter logistic regression beat it on {n_lr} of 6. Potato photos repeated it ({c4['beats26']} of 6 and {c4['lr_beats']} of 6). The clear win came from <b>quantum data</b>: the simulated entangled sensor
    network won {N['s_wins']} of {N['s_n']} settings, and no such network exists yet.</p></div>
  </div>
 </div>"""
     html = page("Beyond the hype · the scoreboard", "Every quantum-vs-classical test of this course, in one picture",
-                "Six hands-on and case-study tests on agricultural and climate problems, read straight from the executed notebooks", body, 1600)
+                "Eight hands-on and case-study tests on agricultural and climate problems, read straight from the executed notebooks", body, 1600)
     render(html, "GA_Case_Studies_Scoreboard")
 
 
@@ -213,7 +216,8 @@ def roadmap(N):
             f"Quantum reservoir for ET0 and ENSO: rank {N['qrc_rank']} of {N['n_models']}",
             f"Entangled sensor network (simulated): {pct(N['s_q'])} vs {pct(N['s_c'])}",
             f"EuroSAT replica: claimed 92%, reproduced {pct(N['pb_qnn'])}",
-            "QCNN vs CNN on crop images: wins on reliability, not accuracy"], "cases.html", "When quantum and classical models meet head-to-head on real problems, who wins?"),
+            "QCNN vs CNN on crop images: wins on reliability, not accuracy",
+            f"QCNN on potato field photos, 7 classes: {N['c4']['s_q']:.1f}% vs fine-tuned CNN {N['c4']['s_ft']:.1f}%"], "cases.html", "When quantum and classical models meet head-to-head on real problems, who wins?"),
     ]
     arrows = f'<div class="arrow">{ARROW_R}</div>'
     body = f"""
